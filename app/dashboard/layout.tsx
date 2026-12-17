@@ -131,6 +131,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             {TIER_LABEL[tier]}
           </span>
         </div>
+        <Link href="/feedback" className="block text-sm text-muted hover:text-ink px-2 py-1.5 transition-colors">
+          💬 Beri masukan
+        </Link>
         <button
           onClick={handleLogout}
           className="w-full text-left text-sm text-muted hover:text-ink px-2 py-1.5 transition-colors"

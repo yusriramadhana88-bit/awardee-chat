@@ -4,6 +4,7 @@ import { loadEnvKey } from '@/lib/env'
 import { sendMonitorEmail } from '@/lib/email'
 import { createPasswordLink } from '@/lib/auth-links'
 import { LYNK_MEMBERSHIP_LINKS } from '@/lib/payment-links'
+import { MEMBER_BASE_URL } from '@/lib/auth-links'
 
 // Pemantau harian (vercel.json, 01:00 UTC = 08:00 WIB). Menutup masalah client yang paling sering terjadi
 // tanpa menunggu laporan manual, dan hanya melapor ke admin bila ada yang butuh keputusan manusia.
@@ -37,6 +38,21 @@ export async function GET(req: NextRequest) {
     if (data.users.length < 200) break
   }
 
+  // 0) Aktivasi akses terjadwal (undangan mentee): pada/ setelah tanggal mulai -> set tier + masa berlaku
+  let activated = 0
+  for (const u of users) {
+    const g = u.app_metadata?.scheduled_grant
+    if (!g || g.done || new Date(g.start).getTime() > now) continue
+    const { error } = await db.from('profiles').update({ subscription_tier: g.tier, subscription_expires_at: g.end }).eq('id', u.id)
+    if (error) { report.push(`Gagal mengaktifkan akses terjadwal ${u.email}: ${error.message}`); continue }
+    await db.auth.admin.updateUserById(u.id, { app_metadata: { ...(u.app_metadata ?? {}), scheduled_grant: { ...g, done: true } } })
+    if (u.email) await sendMonitorEmail(u.email, `Akses ${TIER_LABEL[g.tier] ?? g.tier} kamu sudah aktif 🎉`,
+      `<h2 style="color:#0f172a;">Akses penuhmu sudah aktif</h2><p>Mulai hari ini semua fitur paket <strong>${TIER_LABEL[g.tier] ?? g.tier}</strong> terbuka sampai <strong>${new Date(g.end).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' })}</strong>: Chat AI Den Dhana, Scholarship Tracker, Learning Modules, Essay Workshop, CV Analyzer, Kalender & IELTS. Mulai dari Dashboard, dan kalau ada yang membingungkan, tulis di halaman masukan supaya kami perbaiki.`,
+      { label: 'Buka AWARDEE APP', url: `${MEMBER_BASE_URL}/dashboard` })
+    activated++
+  }
+  if (activated) report.push(`${activated} akses terjadwal diaktifkan.`)
+
   for (const u of users) {
     const prof: any = paidMap.get(u.id)
     if (!prof || !u.email) continue
@@ -58,7 +74,7 @@ export async function GET(req: NextRequest) {
 
     // 2) Tier hampir habis
     const exp = prof.subscription_expires_at ? new Date(prof.subscription_expires_at).getTime() : 0
-    if (exp && exp > now && exp - now <= 3 * 24 * 3600e3 && mon.expiry_notice !== prof.subscription_expires_at) {
+    if (exp && exp > now && exp - now <= 3 * 24 * 3600e3 && !(mon as any).complimentary && mon.expiry_notice !== prof.subscription_expires_at) {
       const tier = (prof.subscription_tier as 'starter' | 'vip' | 'vvip')
       const label = new Date(exp).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
       const ok = await sendMonitorEmail(u.email, `Paket ${TIER_LABEL[tier] ?? tier} kamu berakhir ${label}`,
@@ -75,6 +91,8 @@ export async function GET(req: NextRequest) {
   const { data: fails } = await db.from('lynk_webhook_log').select('status, customer_email, item_title, error, created_at')
     .in('status', ['unmatched_user', 'unmatched_product', 'update_failed']).gte('created_at', since).limit(20)
   if (fails?.length) report.push(`${fails.length} pembayaran lynk gagal diproses otomatis:<br>` + fails.map((f: any) => `• ${f.customer_email ?? '-'} — ${f.item_title} — ${f.status}: ${f.error ?? ''}`).join('<br>'))
+  const { data: fb } = await db.from('user_feedback').select('rating, area, liked, confusing, suggestion, email, tier, created_at').gte('created_at', new Date(now - 25 * 3600e3).toISOString()).order('created_at', { ascending: false }).limit(15)
+  if (fb?.length) report.push(`${fb.length} masukan pengguna baru:<br>` + fb.map((f: any) => `• ${'★'.repeat(f.rating)} [${f.area ?? '-'}] ${f.email ?? 'anonim'}${f.tier ? ' (' + f.tier + ')' : ''}<br>&nbsp;&nbsp;+ ${f.liked ?? '-'}<br>&nbsp;&nbsp;− ${f.confusing ?? '-'}<br>&nbsp;&nbsp;→ ${f.suggestion ?? '-'}`).join('<br>'))
   if (pwSent) report.push(`${pwSent} client belum pernah login dan sudah dikirimi ulang link buat password.`)
   if (expSent) report.push(`${expSent} client diingatkan paketnya hampir habis.`)
 
