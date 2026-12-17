@@ -45,7 +45,8 @@ export async function GET(req: NextRequest) {
     if (!g || g.done || new Date(g.start).getTime() > now) continue
     const { error } = await db.from('profiles').update({ subscription_tier: g.tier, subscription_expires_at: g.end }).eq('id', u.id)
     if (error) { report.push(`Gagal mengaktifkan akses terjadwal ${u.email}: ${error.message}`); continue }
-    await db.auth.admin.updateUserById(u.id, { app_metadata: { ...(u.app_metadata ?? {}), scheduled_grant: { ...g, done: true } } })
+    u.app_metadata = { ...(u.app_metadata ?? {}), scheduled_grant: { ...g, done: true } }
+    await db.auth.admin.updateUserById(u.id, { app_metadata: u.app_metadata })
     if (u.email) await sendMonitorEmail(u.email, `Akses ${TIER_LABEL[g.tier] ?? g.tier} kamu sudah aktif 🎉`,
       `<h2 style="color:#0f172a;">Akses penuhmu sudah aktif</h2><p>Mulai hari ini semua fitur paket <strong>${TIER_LABEL[g.tier] ?? g.tier}</strong> terbuka sampai <strong>${new Date(g.end).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' })}</strong>: Chat AI Den Dhana, Scholarship Tracker, Learning Modules, Essay Workshop, CV Analyzer, Kalender & IELTS. Mulai dari Dashboard, dan kalau ada yang membingungkan, tulis di halaman masukan supaya kami perbaiki.`,
       { label: 'Buka AWARDEE APP', url: `${MEMBER_BASE_URL}/dashboard` })
@@ -53,11 +54,35 @@ export async function GET(req: NextRequest) {
   }
   if (activated) report.push(`${activated} akses terjadwal diaktifkan.`)
 
+  // Daftar pengguna yang sudah pernah memberi masukan (jangan diminta lagi)
+  const { data: fbDone } = await db.from('user_feedback').select('user_id, email')
+  const gaveFb = new Set<string>((fbDone ?? []).flatMap((f: any) => [f.user_id, f.email?.toLowerCase()].filter(Boolean)))
+  const { data: admins } = await db.from('profiles').select('id').eq('is_admin', true)
+  const adminIds = new Set((admins ?? []).map((a: any) => a.id))
+  let fbSent = 0
+
   for (const u of users) {
     const prof: any = paidMap.get(u.id)
-    if (!prof || !u.email) continue
-    const mon = (u.app_metadata?.monitor ?? {}) as { pw_reminders?: number; pw_last?: string; expiry_notice?: string }
+    if (!u.email) continue
+    const mon = (u.app_metadata?.monitor ?? {}) as { pw_reminders?: number; pw_last?: string; expiry_notice?: string; first_login?: string; feedback_asked?: string }
     let changed = false
+
+    // Minta masukan 7 hari setelah login pertama (login pertama = saat pertama kali terlihat sudah login; akurasi +-1 hari)
+    if (u.last_sign_in_at && !mon.first_login) { mon.first_login = u.last_sign_in_at; changed = true }
+    if (mon.first_login && !mon.feedback_asked && fbSent < 20 && !adminIds.has(u.id) && !gaveFb.has(u.id) && !gaveFb.has(u.email.toLowerCase())) {
+      const days = (now - new Date(mon.first_login).getTime()) / 86400e3
+      if (days >= 7 && days <= 45) {
+        const nm = String(u.user_metadata?.name ?? '').split(' ')[0]
+        const ok = await sendMonitorEmail(u.email, 'Bagaimana pengalamanmu 1 minggu pakai AWARDEE APP?',
+          `<h2 style="color:#0f172a;">Halo${nm ? ' ' + nm : ''}, apa kabar AWARDEE APP-mu?</h2><p>Sudah satu minggu kamu memakai AWARDEE APP. Ceritakan apa yang membantu, apa yang membingungkan, dan fitur apa yang kamu harapkan. Hanya 1 menit, dan setiap masukan kami baca serta jadi dasar perbaikan berikutnya.</p>`,
+          { label: 'Beri masukan', url: `${MEMBER_BASE_URL}/feedback` })
+        if (ok) { mon.feedback_asked = new Date().toISOString(); fbSent++; changed = true }
+      }
+    }
+    if (!prof) {
+      if (changed) await db.auth.admin.updateUserById(u.id, { app_metadata: { ...(u.app_metadata ?? {}), monitor: mon } })
+      continue
+    }
 
     // 1) Belum pernah login
     const age = now - new Date(u.created_at).getTime()
@@ -93,6 +118,7 @@ export async function GET(req: NextRequest) {
   if (fails?.length) report.push(`${fails.length} pembayaran lynk gagal diproses otomatis:<br>` + fails.map((f: any) => `• ${f.customer_email ?? '-'} — ${f.item_title} — ${f.status}: ${f.error ?? ''}`).join('<br>'))
   const { data: fb } = await db.from('user_feedback').select('rating, area, liked, confusing, suggestion, email, tier, created_at').gte('created_at', new Date(now - 25 * 3600e3).toISOString()).order('created_at', { ascending: false }).limit(15)
   if (fb?.length) report.push(`${fb.length} masukan pengguna baru:<br>` + fb.map((f: any) => `• ${'★'.repeat(f.rating)} [${f.area ?? '-'}] ${f.email ?? 'anonim'}${f.tier ? ' (' + f.tier + ')' : ''}<br>&nbsp;&nbsp;+ ${f.liked ?? '-'}<br>&nbsp;&nbsp;− ${f.confusing ?? '-'}<br>&nbsp;&nbsp;→ ${f.suggestion ?? '-'}`).join('<br>'))
+  if (fbSent) report.push(`${fbSent} pengguna diminta memberi masukan (7 hari setelah login pertama).`)
   if (pwSent) report.push(`${pwSent} client belum pernah login dan sudah dikirimi ulang link buat password.`)
   if (expSent) report.push(`${expSent} client diingatkan paketnya hampir habis.`)
 

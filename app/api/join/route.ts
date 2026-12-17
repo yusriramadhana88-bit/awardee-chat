@@ -108,9 +108,6 @@ export async function POST(req: NextRequest) {
       `<h2 style="color:#0f172a;">Halo ${name.split(' ')[0]}, selamat bergabung 🎉</h2><p>Akun AWARDEE APP kamu sudah dibuat. ${when}</p>
        <p><strong>Langkah pertama:</strong> klik tombol di bawah untuk membuat password. Link berlaku 1 jam; kalau kedaluwarsa, buka halamannya lalu masukkan emailmu untuk minta link baru (gunakan email yang paling baru).</p>`,
       url ? { label: 'Buat password & masuk', url } : { label: 'Masuk ke AWARDEE APP', url: `${MEMBER_BASE_URL}/login` })
-    await sendMonitorEmail(email, 'Satu permintaan kecil: bantu kami menyempurnakan AWARDEE APP',
-      `<p>Kamu salah satu pengguna awal AWARDEE APP, jadi pengalamanmu sangat berharga. Setelah mencoba, ceritakan apa yang membantu, apa yang membingungkan, dan apa yang kamu harapkan. Hanya 1 menit dan tiap masukan kami baca.</p>`,
-      { label: 'Beri masukan', url: `${MEMBER_BASE_URL}/feedback` })
     return NextResponse.json({ ok: true, active: activeNow, start: fmt(inv.grant_start), end: fmt(inv.grant_end), emailSent: !!url })
   } catch (e) {
     console.error('[join]', e)
