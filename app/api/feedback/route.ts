@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { loadEnvKey } from '@/lib/env'
+import { sendMonitorEmail } from '@/lib/email'
 
 // Masukan pengguna (UX). Boleh tanpa login; bila ada token sesi, email & tier ikut tercatat.
 export async function POST(req: NextRequest) {
@@ -26,5 +27,9 @@ export async function POST(req: NextRequest) {
     liked: clip(b.liked), confusing: clip(b.confusing), suggestion: clip(b.suggestion),
   })
   if (error) return NextResponse.json({ ok: false, error: 'Gagal menyimpan, coba lagi.' }, { status: 500 })
+  // Kabari admin seketika (email); kegagalan kirim tidak boleh menggagalkan penyimpanan
+  const esc = (v: unknown) => String(v ?? '-').replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c] as string))
+  await sendMonitorEmail('yusri.ramadhana88@gmail.com', `Masukan baru ${'★'.repeat(rating)} (${tier ?? 'tanpa tier'}) — ${clip(b.area, 60) ?? '-'}`,
+    `<h2 style="color:#0f172a;">Masukan baru masuk</h2><p><strong>${esc(email ?? 'anonim')}</strong> · tier ${esc(tier)} · ${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} · ${esc(clip(b.area, 60))}</p><p><strong>Membantu:</strong> ${esc(clip(b.liked))}</p><p><strong>Membingungkan:</strong> ${esc(clip(b.confusing))}</p><p><strong>Saran:</strong> ${esc(clip(b.suggestion))}</p>`).catch(() => {})
   return NextResponse.json({ ok: true })
 }
