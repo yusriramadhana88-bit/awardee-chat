@@ -11,14 +11,14 @@ export async function POST(req: NextRequest) {
   const clip = (v: unknown, n = 1500) => String(v ?? '').trim().slice(0, n) || null
   const db = createSupabaseClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, loadEnvKey('SUPABASE_SERVICE_ROLE_KEY'))
 
-  let userId: string | null = null, email: string | null = clip(b.email, 120), tier: string | null = null
+  let userId: string | null = null, email: string | null = clip(b.email, 120), tier: string | null = ['free', 'starter', 'vip', 'vvip'].includes(b.tier) ? b.tier : null
   const token = req.headers.get('Authorization')?.replace('Bearer ', '')
   if (token) {
     const { data } = await db.auth.getUser(token)
     if (data?.user) {
       userId = data.user.id; email = data.user.email ?? email
       const { data: p } = await db.from('profiles').select('subscription_tier').eq('id', userId).maybeSingle()
-      tier = p?.subscription_tier ?? null
+      tier = p?.subscription_tier ?? tier
     }
   }
   const { error } = await db.from('user_feedback').insert({

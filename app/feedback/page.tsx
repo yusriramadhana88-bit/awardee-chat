@@ -25,7 +25,7 @@ export default function FeedbackPage() {
       const { data } = await createClient().auth.getSession()
       const headers: Record<string, string> = { 'Content-Type': 'application/json' }
       if (data.session?.access_token) headers.Authorization = `Bearer ${data.session.access_token}`
-      const r = await fetch('/api/feedback', { method: 'POST', headers, body: JSON.stringify({ rating, area, liked, confusing, suggestion, email }) })
+      const r = await fetch('/api/feedback', { method: 'POST', headers, body: JSON.stringify({ rating, area, liked, confusing, suggestion, email, tier: new URLSearchParams(window.location.search).get('t') }) })
       const d = await r.json()
       if (d.ok) setDone(true); else setError(d.error || 'Gagal mengirim, coba lagi.')
     } catch { setError('Koneksi bermasalah. Coba lagi.') }
