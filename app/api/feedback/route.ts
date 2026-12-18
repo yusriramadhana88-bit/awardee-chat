@@ -2,34 +2,83 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { loadEnvKey } from '@/lib/env'
 import { sendMonitorEmail } from '@/lib/email'
+import { FEATURES, TARGETS, STAGES, DEADLINES, buildFunnel, verifyFeedbackKey, FEEDBACK_DISCOUNT_CODE, FEEDBACK_DISCOUNT_PCT } from '@/lib/feedback-funnel'
 
-// Masukan pengguna (UX). Boleh tanpa login; bila ada token sesi, email & tier ikut tercatat.
+const db = () => createSupabaseClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, loadEnvKey('SUPABASE_SERVICE_ROLE_KEY'))
+const pickMany = (v: unknown, allowed: readonly string[]) => Array.isArray(v) ? Array.from(new Set(v.filter((x) => allowed.includes(x)))).slice(0, 12) : []
+const pickOne = (v: unknown, allowed: readonly string[]) => (allowed.includes(v as string) ? (v as string) : null)
+const clip = (v: unknown, n = 1500) => String(v ?? '').trim().slice(0, n) || null
+
+async function identify(req: NextRequest, k: unknown) {
+  const s = db()
+  const token = req.headers.get('Authorization')?.replace('Bearer ', '')
+  if (token) {
+    const { data } = await s.auth.getUser(token)
+    if (data?.user) return { userId: data.user.id, email: data.user.email ?? null }
+  }
+  const id = verifyFeedbackKey(k)
+  if (id) {
+    const { data } = await s.auth.admin.getUserById(id)
+    if (data?.user) return { userId: id, email: data.user.email ?? null }
+  }
+  return { userId: null as string | null, email: null as string | null }
+}
+
+// Masukan pengguna (pilihan ganda) -> simpan -> kembalikan funnel penawaran personal.
 export async function POST(req: NextRequest) {
   let b: any
   try { b = await req.json() } catch { return NextResponse.json({ ok: false }, { status: 400 }) }
   const rating = Number(b.rating)
-  if (!(rating >= 1 && rating <= 5)) return NextResponse.json({ ok: false, error: 'Pilih penilaian 1–5 dulu ya.' }, { status: 400 })
-  const clip = (v: unknown, n = 1500) => String(v ?? '').trim().slice(0, n) || null
-  const db = createSupabaseClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, loadEnvKey('SUPABASE_SERVICE_ROLE_KEY'))
+  const most_useful = pickMany(b.most_useful, FEATURES)
+  const improve = pickMany(b.improve, FEATURES)
+  const least_needed = pickMany(b.least_needed, [...FEATURES, 'Semua terpakai'])
+  const target = pickOne(b.target, TARGETS), stage = pickOne(b.stage, STAGES), deadline_window = pickOne(b.deadline_window, DEADLINES)
+  if (!(rating >= 1 && rating <= 5) || !most_useful.length || !improve.length || !least_needed.length || !stage)
+    return NextResponse.json({ ok: false, error: 'Lengkapi semua pertanyaan pilihan dulu ya.' }, { status: 400 })
 
-  let userId: string | null = null, email: string | null = clip(b.email, 120), tier: string | null = ['free', 'starter', 'vip', 'vvip'].includes(b.tier) ? b.tier : null
-  const token = req.headers.get('Authorization')?.replace('Bearer ', '')
-  if (token) {
-    const { data } = await db.auth.getUser(token)
-    if (data?.user) {
-      userId = data.user.id; email = data.user.email ?? email
-      const { data: p } = await db.from('profiles').select('subscription_tier').eq('id', userId).maybeSingle()
-      tier = p?.subscription_tier ?? tier
-    }
+  const s = db()
+  const who = await identify(req, b.k)
+  let email = who.email ?? clip(b.email, 120)
+  let tier: string | null = ['free', 'starter', 'vip', 'vvip'].includes(b.tier) ? b.tier : null
+  if (who.userId) {
+    const { data: p } = await s.from('profiles').select('subscription_tier').eq('id', who.userId).maybeSingle()
+    tier = p?.subscription_tier ?? tier
   }
-  const { error } = await db.from('user_feedback').insert({
-    user_id: userId, email, tier, rating, area: clip(b.area, 60),
-    liked: clip(b.liked), confusing: clip(b.confusing), suggestion: clip(b.suggestion),
-  })
+  const critique = clip(b.critique)
+  const { data: row, error } = await s.from('user_feedback').insert({
+    user_id: who.userId, email, tier, rating, area: improve[0] ?? null,
+    most_useful, improve, least_needed, target, stage, deadline_window, critique,
+    liked: most_useful.join(', '), confusing: improve.join(', '), suggestion: critique,
+  }).select('id').single()
   if (error) return NextResponse.json({ ok: false, error: 'Gagal menyimpan, coba lagi.' }, { status: 500 })
-  // Kabari admin seketika (email); kegagalan kirim tidak boleh menggagalkan penyimpanan
+
+  const funnel = await buildFunnel(s, who.userId, tier, { target: target ?? undefined, stage, deadline_window: deadline_window ?? undefined, improve, most_useful })
+
   const esc = (v: unknown) => String(v ?? '-').replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c] as string))
-  await sendMonitorEmail('yusri.ramadhana88@gmail.com', `Masukan baru ${'★'.repeat(rating)} (${tier ?? 'tanpa tier'}) — ${clip(b.area, 60) ?? '-'}`,
-    `<h2 style="color:#0f172a;">Masukan baru masuk</h2><p><strong>${esc(email ?? 'anonim')}</strong> · tier ${esc(tier)} · ${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} · ${esc(clip(b.area, 60))}</p><p><strong>Membantu:</strong> ${esc(clip(b.liked))}</p><p><strong>Membingungkan:</strong> ${esc(clip(b.confusing))}</p><p><strong>Saran:</strong> ${esc(clip(b.suggestion))}</p>`).catch(() => {})
+  await Promise.all([
+    // Kabari admin seketika
+    sendMonitorEmail('yusri.ramadhana88@gmail.com', `Masukan baru ${'★'.repeat(rating)} (${tier ?? 'tanpa tier'}) — ${target ?? '-'} / ${stage}`,
+      `<h2 style="color:#0f172a;">Masukan baru masuk</h2><p><strong>${esc(email ?? 'anonim')}</strong> · tier ${esc(tier)} · ${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}</p>
+      <p><strong>Target/tahap/deadline:</strong> ${esc(target)} · ${esc(stage)} · ${esc(deadline_window)}</p>
+      <p><strong>Paling bermanfaat:</strong> ${esc(most_useful.join(', '))}</p><p><strong>Perlu ditingkatkan:</strong> ${esc(improve.join(', '))}</p>
+      <p><strong>Paling tidak dibutuhkan:</strong> ${esc(least_needed.join(', '))}</p><p><strong>Kritik & saran:</strong> ${esc(critique)}</p>
+      <p><strong>Penawaran pertama:</strong> ${esc(funnel.offers[0]?.title)}</p>`).catch(() => {}),
+    // Kirim kode diskon ke user supaya tidak hilang
+    email ? sendMonitorEmail(email, `Kode diskon ${FEEDBACK_DISCOUNT_PCT}% kamu: ${FEEDBACK_DISCOUNT_CODE}`,
+      `<h2 style="color:#0f172a;">Terima kasih atas masukanmu 🙏</h2><p>Sebagai ucapan terima kasih, pakai kode <strong style="color:#0f172a;font-size:18px;">${FEEDBACK_DISCOUNT_CODE}</strong> untuk diskon ${FEEDBACK_DISCOUNT_PCT}% paket Starter, VIP, atau VVIP (beli baru, perpanjang, atau upgrade). Masukkan kode di kolom voucher saat checkout, dan pakai email yang sama dengan akunmu supaya akses aktif otomatis.</p><p style="font-size:13px;">Diskon tidak berlaku untuk Private Mentoring.</p>`,
+      funnel.offers[0] ? { label: `${funnel.offers[0].title} — diskon ${FEEDBACK_DISCOUNT_PCT}%`, url: funnel.offers[0].url } : undefined).catch(() => {}) : Promise.resolve(),
+  ])
+  return NextResponse.json({ ok: true, id: row.id, funnel })
+}
+
+// Catat langkah funnel (klik ambil / tolak / private) untuk evaluasi konversi
+export async function PATCH(req: NextRequest) {
+  let b: any
+  try { b = await req.json() } catch { return NextResponse.json({ ok: false }, { status: 400 }) }
+  if (!/^[0-9a-f-]{36}$/.test(String(b.id)) || !['take', 'decline', 'private'].includes(b.action)) return NextResponse.json({ ok: false }, { status: 400 })
+  const s = db()
+  const { data } = await s.from('user_feedback').select('offer_log').eq('id', b.id).maybeSingle()
+  const log = Array.isArray(data?.offer_log) ? data!.offer_log : []
+  if (log.length < 30) await s.from('user_feedback').update({ offer_log: [...log, { a: b.action, o: clip(b.offer, 40), t: new Date().toISOString() }] }).eq('id', b.id)
   return NextResponse.json({ ok: true })
 }

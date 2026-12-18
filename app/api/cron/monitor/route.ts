@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { loadEnvKey } from '@/lib/env'
+import { feedbackEmail } from '@/lib/feedback-email'
 import { sendMonitorEmail } from '@/lib/email'
 import { createPasswordLink } from '@/lib/auth-links'
 import { LYNK_MEMBERSHIP_LINKS } from '@/lib/payment-links'
@@ -72,10 +73,8 @@ export async function GET(req: NextRequest) {
     if (mon.first_login && !mon.feedback_asked && fbSent < 20 && !adminIds.has(u.id) && !gaveFb.has(u.id) && !gaveFb.has(u.email.toLowerCase())) {
       const days = (now - new Date(mon.first_login).getTime()) / 86400e3
       if (days >= 7 && days <= 45) {
-        const nm = String(u.user_metadata?.name ?? '').split(' ')[0]
-        const ok = await sendMonitorEmail(u.email, 'Bagaimana pengalamanmu 1 minggu pakai AWARDEE APP?',
-          `<h2 style="color:#0f172a;">Halo${nm ? ' ' + nm : ''}, apa kabar AWARDEE APP-mu?</h2><p>Sudah satu minggu kamu memakai AWARDEE APP. Ceritakan apa yang membantu, apa yang membingungkan, dan fitur apa yang kamu harapkan. Hanya 1 menit, dan setiap masukan kami baca serta jadi dasar perbaikan berikutnya.</p>`,
-          { label: 'Beri masukan', url: `${MEMBER_BASE_URL}/feedback` })
+        const fe = feedbackEmail({ userId: u.id, name: String(u.user_metadata?.name ?? ''), tier: prof?.subscription_tier ?? 'free' })
+        const ok = await sendMonitorEmail(u.email, fe.subject, fe.html)
         if (ok) { mon.feedback_asked = new Date().toISOString(); fbSent++; changed = true }
       }
     }
