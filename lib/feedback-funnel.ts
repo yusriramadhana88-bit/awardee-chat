@@ -3,13 +3,15 @@ import { createHmac } from 'crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { loadEnvKey } from './env'
 import { LYNK_MEMBERSHIP_LINKS } from './payment-links'
+import { TIER_PRICE_PROMO_IDR } from './tier'
 
 import { FEEDBACK_DISCOUNT_CODE, FEEDBACK_DISCOUNT_PCT } from './feedback-constants'
 export * from './feedback-constants'
 
 type PaidTier = 'starter' | 'vip' | 'vvip'
 const RANK: Record<string, number> = { free: 0, starter: 1, vip: 2, vvip: 3 }
-const PRICE: Record<PaidTier, number> = { starter: 49000, vip: 149000, vvip: 240000 }
+// Harga yang benar-benar tampil di checkout lynk (saat ini harga promo) — ubah bersama harga produk lynk
+const PRICE: Record<PaidTier, number> = TIER_PRICE_PROMO_IDR
 const NAME: Record<PaidTier, string> = { starter: 'Starter', vip: 'VIP', vvip: 'VVIP' }
 const PERKS: Record<PaidTier, string[]> = {
   starter: ['20 chat AI per hari', 'Scholarship Tracker untuk semua aplikasimu', 'Learning Modules & kuis', 'Checklist Dokumen & Achievements'],
