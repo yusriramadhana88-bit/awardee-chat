@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { loadEnvKey } from '@/lib/env'
 import { sendMonitorEmail } from '@/lib/email'
-import { FEATURES, TARGETS, STAGES, DEADLINES, buildFunnel, verifyFeedbackKey, FEEDBACK_DISCOUNT_CODE, FEEDBACK_DISCOUNT_PCT } from '@/lib/feedback-funnel'
+import { FEATURES, TARGETS, STAGES, DEADLINES, buildFunnel, verifyFeedbackKey, FEEDBACK_DISCOUNT_PCT } from '@/lib/feedback-funnel'
 
 const db = () => createSupabaseClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, loadEnvKey('SUPABASE_SERVICE_ROLE_KEY'))
 const pickMany = (v: unknown, allowed: readonly string[]) => Array.isArray(v) ? Array.from(new Set(v.filter((x) => allowed.includes(x)))).slice(0, 12) : []
@@ -44,15 +44,21 @@ export async function POST(req: NextRequest) {
     const { data: p } = await s.from('profiles').select('subscription_tier').eq('id', who.userId).maybeSingle()
     tier = p?.subscription_tier ?? tier
   }
+  if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return NextResponse.json({ ok: false, error: 'Isi email akunmu dulu ya, kode diskon terikat ke email itu.' }, { status: 400 })
+  email = email.toLowerCase()
+  // Kode unik sekali pakai, 1 per akun/email (akun yang sama selalu dapat kode yang sama)
+  const { data: code } = await s.rpc('claim_feedback_code', { p_user: who.userId, p_email: email })
   const critique = clip(b.critique)
   const { data: row, error } = await s.from('user_feedback').insert({
     user_id: who.userId, email, tier, rating, area: improve[0] ?? null,
     most_useful, improve, least_needed, target, stage, deadline_window, critique,
-    liked: most_useful.join(', '), confusing: improve.join(', '), suggestion: critique,
+    liked: most_useful.join(', '), confusing: improve.join(', '), suggestion: critique, discount_code: code ?? null,
   }).select('id').single()
   if (error) return NextResponse.json({ ok: false, error: 'Gagal menyimpan, coba lagi.' }, { status: 500 })
 
   const funnel = await buildFunnel(s, who.userId, tier, { target: target ?? undefined, stage, deadline_window: deadline_window ?? undefined, improve, most_useful })
+  funnel.code = code ?? ''
+  funnel.email = email
 
   const esc = (v: unknown) => String(v ?? '-').replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c] as string))
   await Promise.all([
@@ -62,10 +68,10 @@ export async function POST(req: NextRequest) {
       <p><strong>Target/tahap/deadline:</strong> ${esc(target)} · ${esc(stage)} · ${esc(deadline_window)}</p>
       <p><strong>Paling bermanfaat:</strong> ${esc(most_useful.join(', '))}</p><p><strong>Perlu ditingkatkan:</strong> ${esc(improve.join(', '))}</p>
       <p><strong>Paling tidak dibutuhkan:</strong> ${esc(least_needed.join(', '))}</p><p><strong>Kritik & saran:</strong> ${esc(critique)}</p>
-      <p><strong>Penawaran pertama:</strong> ${esc(funnel.offers[0]?.title)}</p>`).catch(() => {}),
-    // Kirim kode diskon ke user supaya tidak hilang
-    email ? sendMonitorEmail(email, `Kode diskon ${FEEDBACK_DISCOUNT_PCT}% kamu: ${FEEDBACK_DISCOUNT_CODE}`,
-      `<h2 style="color:#0f172a;">Terima kasih atas masukanmu 🙏</h2><p>Sebagai ucapan terima kasih, pakai kode <strong style="color:#0f172a;font-size:18px;">${FEEDBACK_DISCOUNT_CODE}</strong> untuk diskon ${FEEDBACK_DISCOUNT_PCT}% paket Starter, VIP, atau VVIP (beli baru, perpanjang, atau upgrade). Masukkan kode di kolom voucher saat checkout, dan pakai email yang sama dengan akunmu supaya akses aktif otomatis.</p><p style="font-size:13px;">Diskon tidak berlaku untuk Private Mentoring.</p>`,
+      <p><strong>Kode diskon:</strong> ${esc(code ?? 'STOK KODE HABIS — buat kode unik baru di lynk')}</p><p><strong>Penawaran pertama:</strong> ${esc(funnel.offers[0]?.title)}</p>`).catch(() => {}),
+    // Kirim kode diskon pribadi ke user supaya tidak hilang
+    code ? sendMonitorEmail(email, `Kode diskon ${FEEDBACK_DISCOUNT_PCT}% pribadimu: ${code}`,
+      `<h2 style="color:#0f172a;">Terima kasih atas masukanmu 🙏</h2><p>Ini kode diskon <b>${FEEDBACK_DISCOUNT_PCT}%</b> khusus untukmu: <strong style="color:#0f172a;font-size:18px;letter-spacing:2px;">${code}</strong></p><p>Berlaku <b>satu kali</b> untuk paket Starter, VIP, atau VVIP (beli baru, perpanjang, atau upgrade), khusus akun <b>${esc(email)}</b>. Masukkan kode di kolom voucher saat checkout dan pakai email yang sama supaya akses aktif otomatis.</p><p style="font-size:13px;">Diskon tidak berlaku untuk Private Mentoring.</p>`,
       funnel.offers[0] ? { label: `${funnel.offers[0].title} — diskon ${FEEDBACK_DISCOUNT_PCT}%`, url: funnel.offers[0].url } : undefined).catch(() => {}) : Promise.resolve(),
   ])
   return NextResponse.json({ ok: true, id: row.id, funnel })

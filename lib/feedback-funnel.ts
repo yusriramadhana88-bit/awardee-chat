@@ -5,7 +5,7 @@ import { loadEnvKey } from './env'
 import { LYNK_MEMBERSHIP_LINKS } from './payment-links'
 import { TIER_PRICE_PROMO_IDR } from './tier'
 
-import { FEEDBACK_DISCOUNT_CODE, FEEDBACK_DISCOUNT_PCT } from './feedback-constants'
+import { FEEDBACK_DISCOUNT_PCT } from './feedback-constants'
 export * from './feedback-constants'
 
 type PaidTier = 'starter' | 'vip' | 'vvip'
@@ -119,5 +119,5 @@ export async function buildFunnel(db: SupabaseClient, userId: string | null, hin
     .sort((x, y) => Math.abs(RANK[x] - RANK[rec]) - Math.abs(RANK[y] - RANK[rec]) || RANK[x] - RANK[y])
   const offers = [mk(rec), ...pool.map(mk)]
 
-  return { name, tier, expiresLabel: expires, summary, needs, offers, code: FEEDBACK_DISCOUNT_CODE }
+  return { name, tier, expiresLabel: expires, summary, needs, offers, code: '' }
 }

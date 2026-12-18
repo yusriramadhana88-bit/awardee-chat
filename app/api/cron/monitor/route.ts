@@ -115,6 +115,8 @@ export async function GET(req: NextRequest) {
   const { data: fails } = await db.from('lynk_webhook_log').select('status, customer_email, item_title, error, created_at')
     .in('status', ['unmatched_user', 'unmatched_product', 'update_failed']).gte('created_at', since).limit(20)
   if (fails?.length) report.push(`${fails.length} pembayaran lynk gagal diproses otomatis:<br>` + fails.map((f: any) => `• ${f.customer_email ?? '-'} — ${f.item_title} — ${f.status}: ${f.error ?? ''}`).join('<br>'))
+  const { count: freeCodes } = await db.from('feedback_discount_codes').select('code', { count: 'exact', head: true }).is('assigned_at', null)
+  if ((freeCodes ?? 0) < 20) report.push(`⚠️ Stok kode diskon feedback tinggal ${freeCodes ?? 0}. Buat kode unik baru di lynk (Vouchers → Diskon Feedback 20% kode unik) lalu minta Claude memasukkannya ke tabel feedback_discount_codes.`)
   const { data: fb } = await db.from('user_feedback').select('rating, area, liked, confusing, suggestion, email, tier, created_at').gte('created_at', new Date(now - 25 * 3600e3).toISOString()).order('created_at', { ascending: false }).limit(15)
   if (fb?.length) report.push(`${fb.length} masukan pengguna baru:<br>` + fb.map((f: any) => `• ${'★'.repeat(f.rating)} [${f.area ?? '-'}] ${f.email ?? 'anonim'}${f.tier ? ' (' + f.tier + ')' : ''}<br>&nbsp;&nbsp;+ ${f.liked ?? '-'}<br>&nbsp;&nbsp;− ${f.confusing ?? '-'}<br>&nbsp;&nbsp;→ ${f.suggestion ?? '-'}`).join('<br>'))
   if (fbSent) report.push(`${fbSent} pengguna diminta memberi masukan (7 hari setelah login pertama).`)

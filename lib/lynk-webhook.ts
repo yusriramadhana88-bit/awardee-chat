@@ -183,6 +183,9 @@ export async function processLynkPayment(payload: any) {
     return
   }
 
+  // Diskon feedback (kode unik 20%): tandai terpakai; kalau pembeli tidak punya kode feedback, kabari admin
+  await checkFeedbackDiscount(supabase, customer.email, md?.totals, itemTitle).catch(() => {})
+
   // Stacking: kalau tier masih aktif, tambahkan durasi dari sisa waktu aktif — bukan reset
   // ke 30 hari dari sekarang — supaya user tidak rugi waktu yang sudah dibayar sebelumnya.
   const now = Date.now()
@@ -218,4 +221,20 @@ export async function processLynkPayment(payload: any) {
   if (customer.email) {
     await sendTierUpgradeEmail({ to: customer.email, kind: 'user_upgraded', tier, expiresAt: newExpiry, name: customer.name, setPasswordUrl })
   }
+}
+
+// lynk tidak mengirim kode voucher di webhook, hanya totals.discount. Diskon ~20% pada produk membership
+// dianggap kode feedback: tandai kode milik email pembeli sebagai terpakai, atau alarm bila email tidak punya kode.
+async function checkFeedbackDiscount(supabase: any, email: string | undefined, totals: any, title: string) {
+  const disc = Number(totals?.discount ?? 0), price = Number(totals?.totalPrice ?? 0)
+  if (!disc || !price) return
+  // totalPrice bisa sebelum atau sesudah diskon: 20% → 20% atau 25%
+  const pct = Math.round((disc / price) * 100)
+  if (pct < 15 || pct > 26) return
+  const e = String(email ?? '').toLowerCase()
+  const { data } = await supabase.from('feedback_discount_codes').select('code, used_at').eq('assigned_email', e).maybeSingle()
+  if (data && !data.used_at) { await supabase.from('feedback_discount_codes').update({ used_at: new Date().toISOString() }).eq('code', data.code); return }
+  const { sendMonitorEmail } = await import('./email')
+  await sendMonitorEmail('yusri.ramadhana88@gmail.com', `⚠️ Diskon ~20% dipakai oleh email tanpa kode feedback: ${e || '-'}`,
+    `<p>Pembelian <b>${title}</b> oleh <b>${e || '-'}</b> mendapat diskon Rp${disc.toLocaleString('id-ID')} (~${pct}%), tetapi email ini ${data ? 'sudah pernah memakai kode feedback-nya' : 'tidak punya kode feedback'}. Kemungkinan kode milik akun lain dipakai. Cek pesanan di dashboard lynk (Vouchers → kode unik → Used by).</p>`)
 }

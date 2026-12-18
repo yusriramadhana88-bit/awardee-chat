@@ -81,14 +81,14 @@ export default function FeedbackPage() {
           <div className="text-center">
             <div className="text-3xl mb-2">🙏</div>
             <h1 className="text-xl font-bold text-ink">Terima kasih{funnel.name ? `, ${funnel.name}` : ''}! Masukanmu sudah kami terima.</h1>
-            <p className="text-sm text-muted mt-1">Sebagai hadiah, kamu dapat diskon {FEEDBACK_DISCOUNT_PCT}% untuk paket apa pun. Kodenya juga kami kirim ke emailmu.</p>
+            <p className="text-sm text-muted mt-1">Sebagai hadiah, kamu dapat kode diskon {FEEDBACK_DISCOUNT_PCT}% pribadi untuk paket apa pun. Kodenya juga kami kirim ke emailmu.</p>
           </div>
 
           <div className="rounded-2xl border-2 border-dashed border-gold bg-gold/10 p-4 text-center">
-            <div className="text-xs text-muted">Kode diskon {FEEDBACK_DISCOUNT_PCT}%</div>
-            <div className="text-2xl font-bold tracking-widest text-navy my-1">{funnel.code}</div>
+            <div className="text-xs text-muted">Kode diskon {FEEDBACK_DISCOUNT_PCT}% pribadimu</div>
+            <div className="text-2xl font-bold tracking-widest text-navy my-1">{funnel.code || 'Dikirim via email'}</div>
             <button onClick={() => { navigator.clipboard?.writeText(funnel.code); setCopied(true) }} className="text-xs underline text-navy">{copied ? 'Tersalin ✓' : 'Salin kode'}</button>
-            <div className="text-[11px] text-muted mt-1">Masukkan di kolom voucher saat checkout. Tidak berlaku untuk Private Mentoring.</div>
+            <div className="text-[11px] text-muted mt-1">Kode pribadi: berlaku 1x, khusus akun {funnel.email}. Masukkan di kolom voucher saat checkout dengan email yang sama. Tidak berlaku untuk Private Mentoring.</div>
           </div>
 
           {step === 0 && (
@@ -158,7 +158,7 @@ export default function FeedbackPage() {
             <label className={q}>8. Kritik & saran perbaikan <span className="font-normal text-muted">(opsional, tapi sangat kami tunggu)</span></label>
             <textarea className="w-full border border-hairline rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold" rows={3} value={critique} onChange={(e) => setCritique(e.target.value)} placeholder="Apa yang bikin kesal, apa yang kurang, fitur apa yang kamu harapkan…" />
           </div>
-          {!loggedIn && <div><label className={q}>Email <span className="font-normal text-muted">(untuk kirim kode diskon)</span></label><input type="email" className="w-full border border-hairline rounded-xl px-4 py-3 text-sm" value={email} onChange={(e) => setEmail(e.target.value)} /></div>}
+          {!loggedIn && <div><label className={q}>Email akun AWARDEE APP-mu <span className="font-normal text-muted">(kode diskon terikat ke email ini)</span></label><input type="email" required className="w-full border border-hairline rounded-xl px-4 py-3 text-sm" value={email} onChange={(e) => setEmail(e.target.value)} /></div>}
           {error && <p className="text-sm text-red-600">{error}</p>}
           <button type="submit" disabled={loading} className="w-full bg-navy text-white rounded-xl py-3 text-sm font-semibold disabled:opacity-60">{loading ? 'Mengirim...' : `Kirim & ambil diskon ${FEEDBACK_DISCOUNT_PCT}%`}</button>
         </form>

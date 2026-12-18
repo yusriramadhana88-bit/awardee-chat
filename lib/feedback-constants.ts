@@ -1,5 +1,4 @@
 // Konstanta feedback yang aman dipakai di client (tanpa crypto/fs)
-export const FEEDBACK_DISCOUNT_CODE = 'MASUKAN20'
 export const FEEDBACK_DISCOUNT_PCT = 20
 export const PRIVATE_WA = '6281287212755'
 
@@ -17,5 +16,5 @@ export type Offer = {
   kind: 'renew' | 'upgrade' | 'new'; tier: 'starter' | 'vip' | 'vvip'; title: string; reason: string; perks: string[]
   price: string; discounted: string; url: string
 }
-export type Funnel = { name: string | null; tier: string; expiresLabel: string | null; summary: string[]; needs: string[]; offers: Offer[]; code: string }
+export type Funnel = { name: string | null; tier: string; expiresLabel: string | null; summary: string[]; needs: string[]; offers: Offer[]; code: string; email?: string }
 
