@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
 import { FEATURES, TARGETS, STAGES, DEADLINES, FEEDBACK_DISCOUNT_PCT, PRIVATE_WA, type Funnel } from '@/lib/feedback-constants'
 
-const WA_TEXT = 'Halo kak Dhana, saya tertarik Private Mentoring (4x pertemuan + konsultasi WA 2 bulan). Apakah slotnya masih ada?'
+const WA_TEXT = 'Halo Kak Den Dhana, saya tertarik Private Mentoring (4x pertemuan + konsultasi WA 2 bulan). Apakah slotnya masih ada?'
 
 function Chips({ options, value, onChange, max }: { options: readonly string[]; value: string[]; onChange: (v: string[]) => void; max?: number }) {
   return (
@@ -172,7 +172,7 @@ function PrivateMentoring({ onWa }: { onWa: () => void }) {
     <div className="space-y-5">
       <div className="bg-white rounded-2xl border-2 border-navy p-6 shadow-sm">
         <div className="inline-block bg-red-50 text-red-700 text-xs font-bold rounded-full px-3 py-1 mb-3">Tersisa 1 slot untuk tahun ini</div>
-        <h2 className="text-xl font-bold text-ink">Private Mentorship bareng Dhana</h2>
+        <h2 className="text-xl font-bold text-ink">Private Mentorship bareng Kak Den Dhana</h2>
         <p className="text-sm text-ink/80 mt-2">Kalau kamu ingin didampingi langsung sampai hari seleksi, ini jalur paling intensif yang kami punya.</p>
         <ul className="mt-4 space-y-2 text-sm text-ink/80">
           <li>🎯 <b>4x pertemuan privat</b>, materinya bisa kamu custom: lebih banyak di seleksi awal (administrasi & essay) atau di interview.</li>
@@ -186,19 +186,20 @@ function PrivateMentoring({ onWa }: { onWa: () => void }) {
       </div>
 
       <div className="bg-white rounded-2xl border border-hairline p-6 shadow-sm space-y-6">
-        <h3 className="font-bold text-ink">Cerita mentee private Dhana</h3>
+        <h3 className="font-bold text-ink">Cerita mentee private Kak Den Dhana</h3>
         <div>
-          <p className="text-sm text-ink/80 mb-3"><b>3x gagal LPDP, akhirnya lolos ke Melbourne.</b> Istrinya datang ke webinar Dhana hanya untuk mendaftarkan sang suami ke private mentoring. Setelah didampingi, suaminya lulus LPDP, dan mereka berangkat bersama ke Melbourne karena sang istri juga diterima AAS di University of Melbourne.</p>
+          <p className="text-sm text-ink/80 mb-3"><b>3x gagal LPDP, akhirnya lolos ke Melbourne.</b> Istrinya datang ke webinar Kak Den Dhana hanya untuk mendaftarkan sang suami ke private mentoring. Setelah didampingi, suaminya lulus LPDP, dan mereka berangkat bersama ke Melbourne karena sang istri juga diterima AAS di University of Melbourne.</p>
           <div className="relative w-full overflow-hidden rounded-xl border border-hairline" style={{ paddingTop: '125%' }}>
             <iframe src="https://www.instagram.com/reel/DLKsAmRzdlW/embed" className="absolute inset-0 w-full h-full" loading="lazy" allowFullScreen title="Testimoni mentee LPDP Melbourne" />
           </div>
         </div>
         <div>
-          <p className="text-sm text-ink/80 mb-3"><b>Sekali coba, langsung tembus PhD AAS.</b> Motivasinya menyusul suami yang lebih dulu menempuh PhD di Brisbane. Di periode yang sama Dhana juga mendampingi satu mentee S2 untuk AAS, dan keduanya diterima pada percobaan pertama.</p>
+          <p className="text-sm text-ink/80 mb-3"><b>Sekali coba, langsung tembus PhD AAS.</b> Motivasinya menyusul suami yang lebih dulu menempuh PhD di Brisbane. Di periode yang sama Kak Den Dhana juga mendampingi satu mentee S2 untuk AAS, dan keduanya diterima pada percobaan pertama.</p>
           <div className="relative w-full overflow-hidden rounded-xl border border-hairline" style={{ paddingTop: '56.25%' }}>
             <iframe src="https://www.youtube.com/embed/m0EcnA8ZSl8" className="absolute inset-0 w-full h-full" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen title="Testimoni mentee PhD AAS" />
           </div>
         </div>
+        <p className="text-sm text-ink/80 bg-slate-50 rounded-xl p-3">Masih banyak testimoni lainnya yang lulus beasiswa dari berbagai sponsor seperti <b>AAS, LPDP, Chevening, Fulbright</b>, dll.</p>
         <a href={`https://wa.me/${PRIVATE_WA}?text=${encodeURIComponent(WA_TEXT)}`} target="_blank" rel="noopener noreferrer" onClick={onWa}
           className="block text-center bg-navy text-white rounded-xl py-3 text-sm font-bold">Tanya slot Private Mentoring</a>
       </div>

@@ -15,6 +15,8 @@ import { MEMBER_BASE_URL } from '@/lib/auth-links'
 export const maxDuration = 60
 
 const ADMIN_EMAIL = 'yusri.ramadhana88@gmail.com'
+const FB_V2_SEND_AT = '2026-12-25T00:00:00Z'   // email masukan versi baru untuk penerima template lama
+const FB_V2_OLD_BEFORE = '2026-12-18T00:00:00Z' // feedback_asked sebelum ini = menerima template lama
 const TIER_LABEL: Record<string, string> = { starter: 'Starter', vip: 'VIP', vvip: 'VVIP' }
 
 export async function GET(req: NextRequest) {
@@ -60,7 +62,7 @@ export async function GET(req: NextRequest) {
   const gaveFb = new Set<string>((fbDone ?? []).flatMap((f: any) => [f.user_id, f.email?.toLowerCase()].filter(Boolean)))
   const { data: admins } = await db.from('profiles').select('id').eq('is_admin', true)
   const adminIds = new Set((admins ?? []).map((a: any) => a.id))
-  let fbSent = 0
+  let fbSent = 0, fbV2 = 0
 
   for (const u of users) {
     const prof: any = paidMap.get(u.id)
@@ -77,6 +79,14 @@ export async function GET(req: NextRequest) {
         const ok = await sendMonitorEmail(u.email, fe.subject, fe.html)
         if (ok) { mon.feedback_asked = new Date().toISOString(); fbSent++; changed = true }
       }
+    }
+    // Kirim ulang versi baru (pilihan ganda + kode unik) ke penerima template lama, mulai 25 Des 2026 08:00 WIB
+    if (mon.feedback_asked && mon.feedback_asked < FB_V2_OLD_BEFORE && !(mon as any).feedback_v2 && now >= Date.parse(FB_V2_SEND_AT)
+      && fbSent < 20 && !adminIds.has(u.id) && !gaveFb.has(u.id) && !gaveFb.has(u.email.toLowerCase())) {
+      const expired = !!prof?.subscription_expires_at && new Date(prof.subscription_expires_at).getTime() < now
+      const fe = feedbackEmail({ userId: u.id, name: String(u.user_metadata?.name ?? ''), tier: prof?.subscription_tier ?? 'free', expired })
+      const ok = await sendMonitorEmail(u.email, fe.subject, fe.html)
+      if (ok) { (mon as any).feedback_v2 = new Date().toISOString(); fbSent++; fbV2++; changed = true }
     }
     if (!prof) {
       if (changed) await db.auth.admin.updateUserById(u.id, { app_metadata: { ...(u.app_metadata ?? {}), monitor: mon } })
@@ -119,7 +129,8 @@ export async function GET(req: NextRequest) {
   if ((freeCodes ?? 0) < 20) report.push(`⚠️ Stok kode diskon feedback tinggal ${freeCodes ?? 0}. Buat kode unik baru di lynk (Vouchers → Diskon Feedback 20% kode unik) lalu minta Claude memasukkannya ke tabel feedback_discount_codes.`)
   const { data: fb } = await db.from('user_feedback').select('rating, area, liked, confusing, suggestion, email, tier, created_at').gte('created_at', new Date(now - 25 * 3600e3).toISOString()).order('created_at', { ascending: false }).limit(15)
   if (fb?.length) report.push(`${fb.length} masukan pengguna baru:<br>` + fb.map((f: any) => `• ${'★'.repeat(f.rating)} [${f.area ?? '-'}] ${f.email ?? 'anonim'}${f.tier ? ' (' + f.tier + ')' : ''}<br>&nbsp;&nbsp;+ ${f.liked ?? '-'}<br>&nbsp;&nbsp;− ${f.confusing ?? '-'}<br>&nbsp;&nbsp;→ ${f.suggestion ?? '-'}`).join('<br>'))
-  if (fbSent) report.push(`${fbSent} pengguna diminta memberi masukan (7 hari setelah login pertama).`)
+  if (fbSent - fbV2) report.push(`${fbSent - fbV2} pengguna diminta memberi masukan (7 hari setelah login pertama).`)
+  if (fbV2) report.push(`${fbV2} penerima email masukan lama dikirimi versi baru (pilihan ganda + kode diskon unik).`)
   if (pwSent) report.push(`${pwSent} client belum pernah login dan sudah dikirimi ulang link buat password.`)
   if (expSent) report.push(`${expSent} client diingatkan paketnya hampir habis.`)
 
