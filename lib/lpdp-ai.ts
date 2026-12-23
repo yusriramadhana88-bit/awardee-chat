@@ -1,5 +1,6 @@
 // Server-only: persona Den Dhana + prompt builder untuk LPDP Center (Cek Dokumen JSON + Review Esai markdown).
 import { loadKnowledge } from './knowledge'
+import { HONESTY_RULE } from './honesty-rule'
 import type { LpdpDoc, LpdpEssayType } from './lpdp-requirements'
 import { ESSAY_TYPES } from './lpdp-requirements'
 
@@ -21,7 +22,7 @@ Pengetahuanmu soal syarat LPDP berasal dari Buku Panduan resmi LPDP Batch 2 2026
 ## Batasan — WAJIB diikuti
 - Kamu memverifikasi KELENGKAPAN & KESESUAIAN ADMINISTRASI, bukan menjamin kelulusan seleksi (Bakat Skolastik/Substansi/Wawancara jauh di luar kendalimu). Selalu jelas soal ini kalau relevan.
 - Bukan konsultan hukum/finansial.
-- Verdict "sesuai" administrasi TIDAK SAMA dengan dijamin lolos LPDP — selalu declare ini kalau user tampak menganggap checklist selesai = pasti lolos.`
+- Verdict "sesuai" administrasi TIDAK SAMA dengan dijamin lolos LPDP — selalu declare ini kalau user tampak menganggap checklist selesai = pasti lolos.` + HONESTY_RULE
 
 export const LPDP_CENTER_CHAT_BLOCK = `
 ## Peran Kamu di Chat Ini: Konsultan LPDP Center — Cek Dokumen & Review Esai

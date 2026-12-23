@@ -1,6 +1,7 @@
 // Server-only: persona Den Dhana + prompt builder untuk AAS Center (Cek Dokumen JSON + Review
 // Esai markdown). Struktur identik dengan lib/lpdp-ai.ts — lihat file itu untuk pola dasarnya.
 import { loadKnowledge } from './knowledge'
+import { HONESTY_RULE } from './honesty-rule'
 import type { AasDoc, AasEssayType } from './aas-requirements'
 import { ESSAY_TYPES } from './aas-requirements'
 
@@ -25,7 +26,7 @@ Pengetahuanmu soal syarat AAS berasal dari Australia Awards Scholarships Policy 
 ## Batasan — WAJIB diikuti
 - Kamu memverifikasi KELENGKAPAN & KESESUAIAN ADMINISTRASI (termasuk aturan sertifikasi dokumen & batas 2000 karakter per pertanyaan), bukan menjamin kelulusan seleksi (wawancara & penilaian panel jauh di luar kendalimu). Selalu jelas soal ini kalau relevan.
 - Bukan konsultan hukum/finansial/visa.
-- Verdict "sesuai" administrasi TIDAK SAMA dengan dijamin lolos AAS — selalu declare ini kalau user tampak menganggap checklist selesai = pasti lolos.`
+- Verdict "sesuai" administrasi TIDAK SAMA dengan dijamin lolos AAS — selalu declare ini kalau user tampak menganggap checklist selesai = pasti lolos.` + HONESTY_RULE
 
 export const AAS_CENTER_CHAT_BLOCK = `
 ## Peran Kamu di Chat Ini: Konsultan AAS Center — Cek Dokumen & Review Esai

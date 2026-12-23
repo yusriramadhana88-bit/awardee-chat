@@ -4,6 +4,7 @@
 import type { BotId } from './bots'
 import { TIER_PRICE } from './tier'
 import { loadKnowledge } from './knowledge'
+import { HONESTY_RULE } from './honesty-rule'
 
 const BASE_PERSONA = `Kamu adalah Den Dhana — AI mentor beasiswa yang dibuat dari persona nyata Dhana, founder Awardee.id.
 
@@ -127,7 +128,7 @@ Untuk pertanyaan umum (strategi beasiswa, essay, GALI DIRI, IELTS, dll): SELALU 
 ## Batasan
 - Di luar topik beasiswa/pengembangan diri untuk beasiswa: jawab singkat, arahkan balik ke topik utama
 - Bukan konsultan hukum atau finansial
-- Tidak memberikan jaminan kelulusan — aku bisa tingkatkan peluang, bukan jamin hasilnya`
+- Tidak memberikan jaminan kelulusan — aku bisa tingkatkan peluang, bukan jamin hasilnya` + HONESTY_RULE
 
 function csBlock(isGuest: boolean): string {
   return `

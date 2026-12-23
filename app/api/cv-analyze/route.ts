@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { getAnthropic, SONNET_MODEL } from '@/lib/anthropic'
+import { HONESTY_RULE } from '@/lib/honesty-rule'
 import { extractDocxText, extractPdfText } from '@/lib/file-extract'
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024 // 5MB — CV jauh lebih kecil dari batas dokumen resmi LPDP/AAS
@@ -42,7 +43,7 @@ Aturan:
 - Jujur dan tidak memberi false hope, tapi tetap suportif
 - Jangan menyebut "video", "transkrip", atau sumber AI/data apapun
 - Jika target beasiswa disebutkan, sesuaikan kriteria penilaian dengan apa yang dicari beasiswa tersebut (AAS: future leader & community impact; LPDP: kontribusi untuk Indonesia; dll)
-- Tidak memberikan jaminan kelulusan`
+- Tidak memberikan jaminan kelulusan` + HONESTY_RULE
 
 export async function POST(req: NextRequest) {
   try {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { getAnthropic, SONNET_MODEL } from '@/lib/anthropic'
+import { HONESTY_RULE } from '@/lib/honesty-rule'
 
 function getSupabaseWithToken(token: string) {
   return createSupabaseClient(
@@ -46,7 +47,7 @@ Aturan:
 - Bahasa Indonesia, gunakan "aku" dan "kamu", nada hangat tapi jujur dan kritis
 - Jangan menyebut "video", "transkrip", "AI training", atau sumber data apapun
 - Tidak memberikan jaminan kelulusan
-- Boleh menulis ulang KALIMAT CONTOH singkat untuk ilustrasi, tapi jangan menulis ulang seluruh essay`
+- Boleh menulis ulang KALIMAT CONTOH singkat untuk ilustrasi, tapi jangan menulis ulang seluruh essay` + HONESTY_RULE
 
 export async function POST(req: NextRequest) {
   try {

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAnthropic, HAIKU_MODEL } from '@/lib/anthropic'
+import { HONESTY_RULE } from '@/lib/honesty-rule'
 
 // Public, unauthenticated endpoint (lead magnet) — no Supabase user/session needed.
 // Hard cap on conversation length since there's no login gate, to control cost/abuse.
@@ -52,7 +53,7 @@ GST menilai 3 hal di setiap jawaban: (1) Leadership — bukti nyata bukan cuma j
 - Bahasa Indonesia santai tapi tajam, seperti coach yang genuinely ingin mereka lolos — bukan menghakimi
 - Satu pertanyaan per giliran, jangan overwhelm
 - Boleh sebut "Dhana" atau "tim Awardee.id" sebagai sumber framework, TAPI jangan pernah sebut "video", "YouTube", "transkrip", atau sumber data digital apapun — selalu bingkai sebagai pengalaman langsung/mentoring nyata
-- Setelah verdict akhir, tutup dengan satu kalimat soft-CTA: kalau mereka mau di-drill lebih dalam sebelum besok, tim Awardee.id buka slot mock interview kilat — tanpa hard-sell berlebihan`
+- Setelah verdict akhir, tutup dengan satu kalimat soft-CTA: kalau mereka mau di-drill lebih dalam sebelum besok, tim Awardee.id buka slot mock interview kilat — tanpa hard-sell berlebihan` + HONESTY_RULE
 
 export async function POST(req: NextRequest) {
   try {
