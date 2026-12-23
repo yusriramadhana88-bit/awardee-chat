@@ -6,7 +6,7 @@
 
 === SUMBER: Blog Awardee.id — Profil Diri LPDP: Format Baru Pengganti Personal Statement ===
 
-LPDP Batch 2 2026 mengganti Personal Statement dengan Profil Diri — dokumen poin berisi Kekuatan, Kelemahan, dan Pengalaman Relevan. Profil Diri TERPISAH dari Esai Komitmen Kembali ke Indonesia (maksimal 1.500 kata) — jangan digabung jadi satu tulisan, ini kesalahan paling umum.
+LPDP Batch 2 2026 mengganti Personal Statement dengan Profil Diri — dokumen poin berisi Kekuatan, Kelemahan, dan Pengalaman Relevan. Profil Diri TERPISAH dari Esai Komitmen Kembali ke Indonesia (1.500–2.000 kata) — jangan digabung jadi satu tulisan, ini kesalahan paling umum.
 
 3 Bagian Profil Diri:
 1. Kekuatan (2-3 poin) — tiap poin wajib disertai bukti konkret, bukan sifat abstrak seperti "saya pekerja keras".
@@ -15,7 +15,7 @@ LPDP Batch 2 2026 mengganti Personal Statement dengan Profil Diri — dokumen po
 
 Kerangka cepat penulisan: "[Poin] — dibuktikan saat [situasi konkret], hasilnya [terukur]."
 
-Formula 4 langkah Esai Komitmen (tetap naratif, maks 1.500 kata):
+Formula 4 langkah Esai Komitmen (tetap naratif, 1.500–2.000 kata):
 1. Problem spesifik yang ingin diselesaikan.
 2. Peran kandidat — kenapa dia yang tepat menyelesaikannya.
 3. Bukti nyata sudah bergerak ke arah itu.
@@ -105,7 +105,7 @@ C. Pemilihan Jenjang, Skema, Kampus & Program: pilih jenjang (Magister/Doktor/Sp
 
 D. Surat Rekomendasi: SIFATNYA OPSIONAL di tahap pengisian form — ada pilihan "tidak ada surat rekomendasi". Kalau isi: formulir data pemberi rekomendasi ATAU upload dokumen langsung (maks 2MB). Tips: usahakan pakai penomoran surat resmi dari instansi — lebih kredibel.
 
-E. Esai — untuk Batch 2 2026: gunakan format Profil Diri (poin kekuatan/kelemahan/pengalaman, BUKAN esai naratif "Personal Statement" terpisah). Esai Komitmen Kontribusi tetap ada, maksimal 1.500 kata (angka resmi terverifikasi).
+E. Esai — untuk Batch 2 2026: gunakan format Profil Diri (poin kekuatan/kelemahan/pengalaman, BUKAN esai naratif "Personal Statement" terpisah). Esai Komitmen Kontribusi tetap ada, 1.500–2.000 kata (diverifikasi ke PDF Panduan LPDP Tahap 2 2026).
 
 F. Upload Dokumen: KTP (+nomor, tanggal terbit); Ijazah S1 atau SKL jika belum resmi lulus (+nomor, tanggal terbit); transkrip nilai; sertifikat bahasa asing. Semua file maksimal ~2MB — kompres dulu kalau kebesaran.
 

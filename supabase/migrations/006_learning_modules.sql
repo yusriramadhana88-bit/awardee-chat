@@ -191,7 +191,7 @@ Kronologis singkat, fokus hanya pada pengalaman paling relevan dengan rencana st
 
 ## Penting: Profil Diri ≠ Esai Komitmen
 
-Profil Diri (poin per bagian) dan Esai Komitmen Kembali ke Indonesia (esai naratif maks. 1.500 kata) adalah **dua dokumen terpisah** dengan tujuan berbeda. Jangan digabung.$$,
+Profil Diri (poin per bagian) dan Esai Komitmen Kembali ke Indonesia (esai naratif, 1.500–2.000 kata) adalah **dua dokumen terpisah** dengan tujuan berbeda. Jangan digabung.$$,
 1, 7
 FROM modules WHERE slug = 'profil-diri-essay'
 ON CONFLICT (module_id, slug) DO NOTHING;
@@ -200,7 +200,7 @@ INSERT INTO lessons (module_id, slug, title, content, order_index, duration_minu
 SELECT id, 'formula-esai-komitmen', 'Formula 4 Langkah Esai Komitmen',
 $$## Problem — Peran — Bukti — Rencana
 
-Esai Komitmen Kembali ke Indonesia & Kontribusi (maks. 1.500 kata) ditulis dengan formula 4 langkah:
+Esai Komitmen Kembali ke Indonesia & Kontribusi (1.500–2.000 kata) ditulis dengan formula 4 langkah:
 
 1. **Problem** — masalah nyata dan spesifik yang ingin kamu selesaikan. Bukan masalah umum, tapi yang benar-benar sudah kamu lihat/alami langsung.
 2. **Peran Kamu** — kenapa kamu yang harus menyelesaikan masalah ini? Apa keunikan latar belakangmu?
