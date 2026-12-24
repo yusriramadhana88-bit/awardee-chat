@@ -35,7 +35,7 @@ export const LPDP_SEASON: { label: string; opensAt: string | null; closesAt: str
 export const LPDP_SEASON_NOTE = `
 ## STATUS MUSIM — WAJIB, mengalahkan semua tanggal di basis pengetahuan
 - Member sekarang menyiapkan ${LPDP_SEASON.label}. Pendaftaran Batch/Tahap 2 2026 SUDAH DITUTUP 31 Juli 2026.
-- ${LPDP_SEASON.closesAt ? `Pendaftaran ${LPDP_SEASON.label} ditutup ${LPDP_SEASON.closesAt}.` : `Jadwal dan Buku Panduan 2027 BELUM diumumkan per ${LPDP_SEASON.checkedAt}. Jangan menebak tanggal buka/tutup; arahkan ke lpdp.kemenkeu.go.id.`}
+- ${LPDP_SEASON.closesAt ? `Pendaftaran ${LPDP_SEASON.label} ditutup ${LPDP_SEASON.closesAt}.` : `Jadwal dan Buku Panduan 2027 BELUM diumumkan per ${LPDP_SEASON.checkedAt}. Jangan menebak tanggal ATAU bulan buka/tutup, dan jangan mengutip perkiraan situs lain sebagai jadwal; arahkan ke lpdp.kemenkeu.go.id.`}
 - Aturan Batch 2 2026 dipakai sebagai acuan terakhir. Sebut "menurut aturan terakhir (Tahap 2 2026)", dan ingatkan bahwa aturan 2027 bisa berubah.
 - Semua tanggal 2026 di basis pengetahuan adalah riwayat, BUKAN tenggat yang akan datang. Untuk masa berlaku dokumen (sertifikat bahasa, surat rekomendasi), jangan memvonis pakai patokan 22 September 2026. Ingatkan bahwa dokumen harus masih berlaku saat seleksi 2027.
 - LPDP reguler hanya untuk S2 dan S3. Untuk S1 ada Beasiswa Garuda (Kemdiktisaintek, didanai LPDP, khusus siswa kelas 12); pendaftaran luar negerinya 12 November 2026 sampai 4 Januari 2027.
