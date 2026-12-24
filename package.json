@@ -1,6 +1,6 @@
 {
   "name": "awardeeos",
-  "version": "2.14.34",
+  "version": "2.14.35",
   "private": true,
   "scripts": {
     "dev": "next dev",

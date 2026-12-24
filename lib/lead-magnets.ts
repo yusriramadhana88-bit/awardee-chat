@@ -13,19 +13,14 @@ export type LeadMagnet = {
   attachmentFilename?: string
 }
 
+// Sejak 24 Des 2026 hanya satu: Panduan Beasiswa 2027, lead magnet utama semua promosi.
+// (Paket LPDP Batch 2 2026 dan PDF interview AAS lama sudah tidak relevan, dikeluarkan dari pool.)
 export const LEAD_MAGNETS: LeadMagnet[] = [
   {
-    id: 'lpdp_admin_paket',
-    title: 'Paket Persiapan Administrasi LPDP Batch 2 2026',
-    description: 'Checklist 15 dokumen wajib + template Esai Komitmen & Profil Diri + timeline pendaftaran.',
-    fileUrl: 'https://awardee.id/downloads/Paket-Persiapan-Admin-LPDP-Batch2-2026.pdf',
-  },
-  {
-    id: 'aas_interview_guide',
-    title: 'Panduan Lolos Interview AAS',
-    description: 'Strategi persiapan & contoh jawaban untuk interview Australia Awards Scholarship.',
-    attachmentPath: 'telegram-bot/assets/Panduan-Lolos-Interview-AAS.pdf',
-    attachmentFilename: 'Panduan-Lolos-Interview-AAS.pdf',
+    id: 'panduan_beasiswa_2027',
+    title: 'Panduan Beasiswa Luar Negeri 2027',
+    description: 'Selamat, cap keempatmu “Calon Awardee” sudah ada di dashboard. Belum baca panduannya? Mulai dari sini: 10 menit, ada kuis dan tiga langkah kecil yang bisa kamu kerjakan hari ini.',
+    fileUrl: 'https://member.awardee.id/panduan/Panduan-Beasiswa-Luar-Negeri-2027.pdf',
   },
 ]
 
