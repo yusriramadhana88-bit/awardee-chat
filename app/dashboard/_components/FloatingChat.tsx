@@ -70,7 +70,7 @@ export default function FloatingChat() {
             <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold shrink-0">D</div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold">Bantuan Navigasi</p>
-              <p className="text-[11px] text-white/70">Den Dhana AI · bingung menu? tanya di sini</p>
+              <p className="text-[11px] text-white/70">AI DenDhana · bingung menu? tanya di sini</p>
             </div>
             <button onClick={() => setOpen(false)} className="text-white/70 hover:text-white p-1">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">

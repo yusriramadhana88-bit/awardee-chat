@@ -350,7 +350,7 @@ export default function ChatUI({ bot }: { bot: BotId }) {
             </button>
           </div>
         )}
-        <p className="text-center text-xs text-muted mt-2">AI berbasis pengalaman Den Dhana · Awardee.id</p>
+        <p className="text-center text-xs text-muted mt-2">AI DenDhana, berbasis pengalaman Kak Den Dhana · Awardee.id</p>
       </div>
 
       {/* Modal verifikasi nomor WhatsApp */}

@@ -43,7 +43,7 @@ export default function AboutPage() {
           <section>
             <h2 className="text-xl font-bold text-ink mb-3">Fitur Utama</h2>
             <ul className="list-disc pl-5 space-y-1">
-              <li>Chat AI Den Dhana — konsultasi strategi beasiswa kapan saja</li>
+              <li>Chat AI DenDhana — konsultasi strategi beasiswa kapan saja</li>
               <li>CV Analyzer — analisis kekuatan CV untuk standar beasiswa internasional</li>
               <li>Essay Workshop (GALI DIRI) — kritik essay mendalam berbasis AI</li>
               <li>Scholarship Tracker — pantau progres setiap tahap aplikasi</li>

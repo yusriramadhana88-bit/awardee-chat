@@ -5,7 +5,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'AWARDEE APP — Pusat Kendali Beasiswamu | Awardee.id',
-  description: 'AWARDEE APP: chat AI Den Dhana, scholarship tracker, kalender deadline, CV analyzer, IELTS tracker, dan essay workshop GALI DIRI — semua untuk pelamar beasiswa AAS, LPDP, Chevening, dan GKS.',
+  description: 'AWARDEE APP: chat AI DenDhana, scholarship tracker, kalender deadline, CV analyzer, IELTS tracker, dan essay workshop GALI DIRI — semua untuk pelamar beasiswa AAS, LPDP, Chevening, dan GKS.',
   openGraph: {
     title: 'AWARDEE APP — Pusat Kendali Beasiswamu | Awardee.id',
     description: 'Konsultasi AI, tracker aplikasi, kalender, CV & essay analyzer — semua untuk perjalanan beasiswamu.',

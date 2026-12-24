@@ -142,7 +142,7 @@ export default function AasCenterPage() {
       </div>
 
       <Link href="/chat/aas" className="block bg-gradient-to-br from-navy to-navy-2 rounded-xl p-4 text-white mb-6 hover:opacity-95 transition-opacity">
-        <div className="text-sm font-semibold">💬 Tanya Den Dhana langsung</div>
+        <div className="text-sm font-semibold">💬 Tanya AI DenDhana langsung</div>
         <div className="text-white/70 text-xs mt-0.5">Strategi, interview, atau pertanyaan spesifik soal AAS</div>
       </Link>
 

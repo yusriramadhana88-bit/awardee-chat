@@ -1,4 +1,4 @@
-// Client-safe: checklist dokumen & jadwal resmi LPDP Batch 2 2026, dipakai UI dan sistem prompt LPDP Center.
+// Client-safe: checklist dokumen LPDP (aturan terakhir: Batch 2 2026) & musim pendaftaran, dipakai UI dan sistem prompt LPDP Center.
 // Sumber: Buku Panduan resmi LPDP SHARE/STEM Batch 2 2026 (dipublikasikan 30 Juni 2026) — lihat
 // knowledge/lpdp-handbook.txt untuk detail lengkap. Jangan tambah/ubah kriteria tanpa mengacu ke situ.
 //
@@ -20,9 +20,26 @@ export type LpdpProfileLite = {
   pendanaan_parsial: boolean
 }
 
-// Pendaftaran ditutup 31 Juli 2026 23:59 WIB — dikonfirmasi dari teks Buku Panduan resmi SHARE:
-// "Pendaftaran Seleksi 30 Juni – 31 Juli 2026" (knowledge/lpdp-handbook.txt Bagian 1).
-export const BATCH2_DEADLINE = new Date('2026-07-31T23:59:00+07:00')
+// Musim pendaftaran yang sedang disiapkan member. SATU-SATUNYA tempat mengubah jadwal LPDP Center:
+// begitu LPDP mengumumkan jadwal 2027, isi opensAt/closesAt (WIB) dan perbarui checkedAt, countdown aktif otomatis.
+// Per 24 Des 2026 belum ada pengumuman resmi (lpdp.kemenkeu.go.id masih menampilkan Tahap 2 2026).
+// Buku Panduan terakhir: Tahap/Batch 2 2026, pendaftaran 30 Juni – 31 Juli 2026.
+export const LPDP_SEASON: { label: string; opensAt: string | null; closesAt: string | null; checkedAt: string } = {
+  label: 'LPDP 2027',
+  opensAt: null,
+  closesAt: null,
+  checkedAt: '24 Desember 2026',
+}
+
+// Disisipkan ke semua prompt LPDP supaya AI tidak memperlakukan tanggal 2026 sebagai jadwal yang akan datang.
+export const LPDP_SEASON_NOTE = `
+## STATUS MUSIM — WAJIB, mengalahkan semua tanggal di basis pengetahuan
+- Member sekarang menyiapkan ${LPDP_SEASON.label}. Pendaftaran Batch/Tahap 2 2026 SUDAH DITUTUP 31 Juli 2026.
+- ${LPDP_SEASON.closesAt ? `Pendaftaran ${LPDP_SEASON.label} ditutup ${LPDP_SEASON.closesAt}.` : `Jadwal dan Buku Panduan 2027 BELUM diumumkan per ${LPDP_SEASON.checkedAt}. Jangan menebak tanggal buka/tutup; arahkan ke lpdp.kemenkeu.go.id.`}
+- Aturan Batch 2 2026 dipakai sebagai acuan terakhir. Sebut "menurut aturan terakhir (Tahap 2 2026)", dan ingatkan bahwa aturan 2027 bisa berubah.
+- Semua tanggal 2026 di basis pengetahuan adalah riwayat, BUKAN tenggat yang akan datang. Untuk masa berlaku dokumen (sertifikat bahasa, surat rekomendasi), jangan memvonis pakai patokan 22 September 2026. Ingatkan bahwa dokumen harus masih berlaku saat seleksi 2027.
+- LPDP reguler hanya untuk S2 dan S3. Untuk S1 ada Beasiswa Garuda (Kemdiktisaintek, didanai LPDP, khusus siswa kelas 12); pendaftaran luar negerinya 12 November 2026 sampai 4 Januari 2027.
+`
 
 // Batas ukuran file upload — didefinisikan di sini (bukan lib/lpdp-files.ts) karena harus client-safe
 // (dipakai untuk validasi & warning di UI sebelum upload, lib/lpdp-files.ts tidak boleh diimpor client
@@ -81,7 +98,7 @@ export const LPDP_DOCS: LpdpDoc[] = [
     key: 'sertifikat-bahasa',
     label: 'Sertifikat Kemampuan Bahasa Inggris',
     wajib: true,
-    hint: 'Wajib kecuali sudah punya LoA Unconditional (atau kategori Papua yang dibebaskan). Dari ETS/PTE/IELTS/TOEP/Duolingo/tes mandiri PT resmi, berlaku maksimal 2 tahun dihitung sampai 22 September 2026.',
+    hint: 'Wajib kecuali sudah punya LoA Unconditional (atau kategori Papua yang dibebaskan). Dari ETS/PTE/IELTS/TOEP/Duolingo/tes mandiri PT resmi, berlaku maksimal 2 tahun dan harus masih berlaku sampai masa seleksi. Di Tahap 2 2026 patokannya tanggal pengumuman hasil sanggah, bukan tanggal submit; patokan 2027 menunggu panduan baru.',
     acceptedTypes: ['pdf', 'jpg', 'png'],
     appliesTo: (p) => !p.loa_unconditional,
   },

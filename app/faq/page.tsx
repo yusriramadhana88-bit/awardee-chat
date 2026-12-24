@@ -28,7 +28,7 @@ const faqs = [
     a: '4 sesi × 1 jam intensif @ Rp7.500.000. Mencakup: review profil lengkap, strategi personal beasiswa, persiapan wawancara, dan panduan dokumen. Hubungi via WhatsApp untuk jadwal.',
   },
   {
-    q: 'Apakah AI Den Dhana bisa membantu beasiswa selain AAS?',
+    q: 'Apakah AI DenDhana bisa membantu beasiswa selain AAS?',
     a: 'Ya! Platform mendukung AAS, LPDP, Chevening, GKS, dan beasiswa internasional lainnya. AI dilatih dengan pengetahuan umum beasiswa, meski spesialisasi utama adalah AAS.',
   },
   {
@@ -64,7 +64,7 @@ export default function FaqPage() {
 
         <div className="mt-8 bg-off border border-gold rounded-xl p-5">
           <p className="text-sm text-ink">
-            Masih ada pertanyaan? Kunjungi <Link href="/contact" className="text-gold-2 font-medium hover:underline">halaman kontak</Link> kami atau chat langsung dengan AI Den Dhana di platform.
+            Masih ada pertanyaan? Kunjungi <Link href="/contact" className="text-gold-2 font-medium hover:underline">halaman kontak</Link> kami atau chat langsung dengan AI DenDhana di platform.
           </p>
         </div>
       </div>

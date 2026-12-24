@@ -40,7 +40,7 @@ export const PRICING_GROUPS: PricingGroup[] = [
     priceNote: 'selamanya',
     tagline: 'Mulai coba tanpa risiko, tanpa kartu kredit',
     features: [
-      'Chat AI Den Dhana (CS & konsultan) — 5 pertanyaan/hari',
+      'Chat AI DenDhana (CS & konsultan) — 5 pertanyaan/hari',
       'Akses dashboard AWARDEE APP',
       'Checklist Dokumen dasar',
       'Awardee Alumni & program afiliasi',

@@ -51,7 +51,7 @@ export async function GET(req: NextRequest) {
     u.app_metadata = { ...(u.app_metadata ?? {}), scheduled_grant: { ...g, done: true } }
     await db.auth.admin.updateUserById(u.id, { app_metadata: u.app_metadata })
     if (u.email) await sendMonitorEmail(u.email, `Akses ${TIER_LABEL[g.tier] ?? g.tier} kamu sudah aktif 🎉`,
-      `<h2 style="color:#0f172a;">Akses penuhmu sudah aktif</h2><p>Mulai hari ini semua fitur paket <strong>${TIER_LABEL[g.tier] ?? g.tier}</strong> terbuka sampai <strong>${new Date(g.end).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' })}</strong>: Chat AI Den Dhana, Scholarship Tracker, Learning Modules, Essay Workshop, CV Analyzer, Kalender & IELTS. Mulai dari Dashboard, dan kalau ada yang membingungkan, tulis di halaman masukan supaya kami perbaiki.`,
+      `<h2 style="color:#0f172a;">Akses penuhmu sudah aktif</h2><p>Mulai hari ini semua fitur paket <strong>${TIER_LABEL[g.tier] ?? g.tier}</strong> terbuka sampai <strong>${new Date(g.end).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' })}</strong>: Chat AI DenDhana, Scholarship Tracker, Learning Modules, Essay Workshop, CV Analyzer, Kalender & IELTS. Mulai dari Dashboard, dan kalau ada yang membingungkan, tulis di halaman masukan supaya kami perbaiki.`,
       { label: 'Buka AWARDEE APP', url: `${MEMBER_BASE_URL}/dashboard` })
     activated++
   }

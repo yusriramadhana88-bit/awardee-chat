@@ -131,7 +131,7 @@ export default function DokumenPage() {
         <Link href="/dashboard/lpdp" className="text-xs text-muted hover:text-ink">← LPDP Center</Link>
         <h1 className="text-xl font-bold text-ink mt-1">🔍 Cek Dokumen</h1>
         <p className="text-sm text-muted mt-0.5">
-          Upload satu per satu, AI verifikasi terhadap Buku Panduan resmi LPDP Batch 2 2026.
+          Upload satu per satu, AI verifikasi terhadap Buku Panduan LPDP terakhir (Tahap 2 2026). Aturan 2027 belum terbit, jadi cek ulang saat pendaftaran dibuka.
           {budgetIdr !== null && (
             <span className="block mt-1 font-medium text-ink">
               Kuota AI bulan ini (gabungan AAS+LPDP): {quotaUsedPercent(usedIdr, budgetIdr)}% terpakai.

@@ -123,7 +123,7 @@ function RegisterForm() {
           <div className="text-4xl mb-4">✅</div>
           <h2 className="text-xl font-bold text-ink mb-2">Akun berhasil dibuat!</h2>
           <p className="text-muted text-sm mb-6">
-            Akun kamu sudah aktif. Silakan login untuk mulai chat dengan Den Dhana.
+            Akun kamu sudah aktif. Silakan login untuk mulai chat dengan AI DenDhana.
           </p>
           {plan !== 'free' && (
             <div className="bg-off border border-gold rounded-xl p-4 text-sm text-navy mb-4">

@@ -3,7 +3,7 @@ export const FEEDBACK_DISCOUNT_PCT = 20
 export const PRIVATE_WA = '6281287212755'
 
 export const FEATURES = [
-  'Chat AI Den Dhana', 'Scholarship Tracker', 'Learning Modules & kuis', 'Checklist Dokumen',
+  'Chat AI DenDhana', 'Scholarship Tracker', 'Learning Modules & kuis', 'Checklist Dokumen',
   'LPDP Center', 'AAS Center', 'Essay Workshop', 'CV Analyzer', 'Kalender Beasiswa',
   'IELTS Tracker', 'Database beasiswa (Study Planner)', 'Achievements & poin',
 ] as const

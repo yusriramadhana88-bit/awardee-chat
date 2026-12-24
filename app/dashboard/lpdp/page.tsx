@@ -7,7 +7,7 @@ import { useUser } from '@/lib/use-user'
 import { getScoreLevel } from '@/lib/gamification'
 import { docCompletionScore, essayScore, kesiapanScore, type LatestDocCheck, type LatestEssayReview } from '@/lib/lpdp-scoring'
 import type { LpdpProfileLite } from '@/lib/lpdp-requirements'
-import { BATCH2_DEADLINE } from '@/lib/lpdp-requirements'
+import { LPDP_SEASON } from '@/lib/lpdp-requirements'
 import LevelProgressBar from '../_components/LevelProgressBar'
 import Countdown from './_components/Countdown'
 
@@ -121,7 +121,9 @@ export default function LpdpCenterPage() {
   const docScore = docCompletionScore(form, latestDocs)
   const essScore = essayScore(latestEssays)
   const totalScore = kesiapanScore(docScore, essScore)
-  const daysLeft = Math.max(0, Math.floor((BATCH2_DEADLINE.getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
+  // null = jadwal belum diumumkan atau sudah lewat, jadi komentar tidak menyebut sisa hari
+  const msLeft = LPDP_SEASON.closesAt ? new Date(LPDP_SEASON.closesAt).getTime() - Date.now() : 0
+  const daysLeft = msLeft > 0 ? Math.floor(msLeft / (1000 * 60 * 60 * 24)) : null
 
   const comment = lpdpOverviewComment({ hasProfile: !!profile, docScore, essScore, totalScore, daysLeft, name: user?.name })
 
@@ -131,7 +133,7 @@ export default function LpdpCenterPage() {
 
       <div className="mb-6">
         <h1 className="text-xl lg:text-2xl font-bold text-ink">🛡️ LPDP Center</h1>
-        <p className="text-sm text-muted mt-0.5">Cek kelengkapan dokumen & esai LPDP Batch 2 2026 sebelum LPDP yang nolak.</p>
+        <p className="text-sm text-muted mt-0.5">Siapkan dokumen & esai {LPDP_SEASON.label} dari sekarang, sebelum pendaftaran dibuka.</p>
       </div>
 
       <div className="bg-white rounded-xl border border-hairline p-4 mb-6">
@@ -170,8 +172,8 @@ export default function LpdpCenterPage() {
       </div>
 
       <Link href="/chat/lpdp" className="block bg-gradient-to-br from-navy to-navy-2 rounded-xl p-4 text-white mb-6 hover:opacity-95 transition-opacity">
-        <div className="text-sm font-semibold">💬 Tanya Den Dhana langsung</div>
-        <div className="text-white/70 text-xs mt-0.5">Strategi, jadwal, atau pertanyaan spesifik soal LPDP Batch 2 2026</div>
+        <div className="text-sm font-semibold">💬 Tanya AI DenDhana langsung</div>
+        <div className="text-white/70 text-xs mt-0.5">Strategi, jadwal, atau pertanyaan spesifik soal {LPDP_SEASON.label}</div>
       </Link>
 
       {/* Profil Intake */}
@@ -253,25 +255,25 @@ function levelProps(score: number) {
 }
 
 function lpdpOverviewComment({ hasProfile, docScore, essScore, totalScore, daysLeft, name }: {
-  hasProfile: boolean; docScore: number; essScore: number; totalScore: number; daysLeft: number; name?: string
+  hasProfile: boolean; docScore: number; essScore: number; totalScore: number; daysLeft: number | null; name?: string
 }): string {
   const who = name ? name.split(' ')[0] : 'kamu'
   if (!hasProfile) {
-    return `Halo ${who}, ini LPDP Center — bakal jadi "auditor" kamu buat LPDP Batch 2 2026. Isi dulu profil intake di bawah biar sistem tahu skema, jenjang, dan kondisi kamu, baru checklist-nya bisa akurat.`
+    return `Halo ${who}, ini LPDP Center — bakal jadi "auditor" kamu buat ${LPDP_SEASON.label}. Isi dulu profil intake di bawah biar sistem tahu skema, jenjang, dan kondisi kamu, baru checklist-nya bisa akurat.`
   }
   if (docScore === 0 && essScore === 0) {
-    return `Oke ${who}, profil udah kesimpen. Sekarang gas mulai — upload dokumen pertama di Cek Dokumen, atau langsung tempel Profil Diri kamu di Review Esai. Deadline masih ${daysLeft} hari lagi, tapi jangan disepelekan.`
+    return `Oke ${who}, profil udah kesimpen. Sekarang gas mulai — upload dokumen pertama di Cek Dokumen, atau langsung tempel Profil Diri kamu di Review Esai. ${daysLeft === null ? 'Mumpung pendaftaran belum dibuka, waktumu masih longgar.' : `Deadline masih ${daysLeft} hari lagi, tapi jangan disepelekan.`}`
   }
   if (totalScore >= 80) {
     return `Mantap, ${who}. Skor Kesiapan kamu udah ${totalScore}/100 — administrasi kamu udah cukup rapi. Tetap cek ulang detail kecil sebelum submit final ya, jangan lengah di garis akhir.`
   }
-  if (daysLeft <= 7 && totalScore < 50) {
+  if (daysLeft !== null && daysLeft <= 7 && totalScore < 50) {
     return `${who}, ini serius — deadline tinggal ${daysLeft} hari dan Skor Kesiapan kamu baru ${totalScore}/100. Fokus beresin dokumen yang masih merah sekarang juga.`
   }
   if (totalScore < 50) {
-    return `${who}, Skor Kesiapan kamu masih ${totalScore}/100 dan deadline ${daysLeft} hari lagi. Masih ada waktu, tapi jangan santai — cek dokumen mana yang belum "sesuai" dan segera perbaiki.`
+    return `${who}, Skor Kesiapan kamu masih ${totalScore}/100${daysLeft === null ? '' : ` dan deadline ${daysLeft} hari lagi`}. Masih ada waktu, tapi jangan santai — cek dokumen mana yang belum "sesuai" dan segera perbaiki.`
   }
-  return `Progress kamu bagus, ${who} — Skor Kesiapan sudah ${totalScore}/100. Tinggal rapikan bagian yang masih kuning/merah biar makin solid sebelum ${daysLeft} hari sisa waktu habis.`
+  return `Progress kamu bagus, ${who} — Skor Kesiapan sudah ${totalScore}/100. Tinggal rapikan bagian yang masih kuning/merah biar makin solid ${daysLeft === null ? 'sebelum pendaftaran dibuka' : `sebelum ${daysLeft} hari sisa waktu habis`}.`
 }
 
 function Row({ label, value }: { label: string; value: string }) {

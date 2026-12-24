@@ -28,10 +28,10 @@ type AchievementItem = { id: string; title: string; icon: string; earned: boolea
 type Feature = { href: string; icon: string; title: string; desc: string; tier: 'starter' | 'vip' | 'vvip' | null; group: 'program' | 'chat' | 'alat' }
 
 const FEATURES: Feature[] = [
-  { href: '/dashboard/lpdp', icon: '🛡️', title: 'LPDP Center', desc: 'Cek dokumen & review esai LPDP Batch 2 2026, langsung dapat skor kesiapan', tier: null, group: 'program' },
+  { href: '/dashboard/lpdp', icon: '🛡️', title: 'LPDP Center', desc: 'Cek dokumen & review esai LPDP 2027, langsung dapat skor kesiapan', tier: null, group: 'program' },
   { href: '/dashboard/aas', icon: '🦘', title: 'AAS Center', desc: 'Cek dokumen & review supporting statement AAS, langsung dapat skor kesiapan', tier: null, group: 'program' },
-  { href: '/chat/aas', icon: '🇦🇺', title: 'Chat AAS · Den Dhana', desc: 'Konsultan khusus persiapan Australia Awards Scholarship', tier: null, group: 'chat' },
-  { href: '/chat/lpdp', icon: '🇮🇩', title: 'Chat LPDP · Den Dhana', desc: 'Konsultan khusus persiapan LPDP', tier: null, group: 'chat' },
+  { href: '/chat/aas', icon: '🇦🇺', title: 'Chat AAS · AI DenDhana', desc: 'Konsultan khusus persiapan Australia Awards Scholarship', tier: null, group: 'chat' },
+  { href: '/chat/lpdp', icon: '🇮🇩', title: 'Chat LPDP · AI DenDhana', desc: 'Konsultan khusus persiapan LPDP', tier: null, group: 'chat' },
   { href: '/chat', icon: '💬', title: 'Tanya Produk & Layanan', desc: 'Tanya soal Awardee.id, produk, atau beasiswa secara umum', tier: null, group: 'chat' },
   { href: '/dashboard/learn', icon: '📚', title: 'Learning Modules', desc: 'Materi #GaliDiri, pilih beasiswa, dan essay + kuis', tier: 'starter', group: 'alat' },
   { href: '/tracker', icon: '📋', title: 'Scholarship Tracker', desc: 'Pantau progres tahapan aplikasi beasiswamu', tier: 'starter', group: 'alat' },
