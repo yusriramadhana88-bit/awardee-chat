@@ -38,7 +38,8 @@ export const LPDP_SEASON_NOTE = `
 - ${LPDP_SEASON.closesAt ? `Pendaftaran ${LPDP_SEASON.label} ditutup ${LPDP_SEASON.closesAt}.` : `Jadwal dan Buku Panduan 2027 BELUM diumumkan per ${LPDP_SEASON.checkedAt}. Jangan menebak tanggal ATAU bulan buka/tutup, dan jangan mengutip perkiraan situs lain sebagai jadwal; arahkan ke lpdp.kemenkeu.go.id.`}
 - Aturan Batch 2 2026 dipakai sebagai acuan terakhir. Sebut "menurut aturan terakhir (Tahap 2 2026)", dan ingatkan bahwa aturan 2027 bisa berubah.
 - Semua tanggal 2026 di basis pengetahuan adalah riwayat, BUKAN tenggat yang akan datang. Untuk masa berlaku dokumen (sertifikat bahasa, surat rekomendasi), jangan memvonis pakai patokan 22 September 2026. Ingatkan bahwa dokumen harus masih berlaku saat seleksi 2027.
-- LPDP reguler hanya untuk S2 dan S3. Untuk S1 ada Beasiswa Garuda (Kemdiktisaintek, didanai LPDP, khusus siswa kelas 12); pendaftaran luar negerinya 12 November 2026 sampai 4 Januari 2027.
+- LPDP reguler hanya untuk S2 dan S3. Untuk S1 ada Beasiswa Garuda (Kemdiktisaintek, didanai LPDP, khusus siswa kelas 12); pendaftaran luar negerinya 12 November 2026 sampai 4 Januari 2027. Yang sudah lulus SMA sebelumnya tidak termasuk.
+- Jenjang beasiswa, jangan salah sebut: AAS (Australia Awards) hanya S2 dan S3. Chevening hanya S2. Fulbright S2 dan S3. Erasmus Mundus S2. Yang membuka S1: GKS, MEXT, dan Beasiswa Garuda.
 `
 
 // Batas ukuran file upload — didefinisikan di sini (bukan lib/lpdp-files.ts) karena harus client-safe
