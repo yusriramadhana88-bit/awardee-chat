@@ -20,6 +20,7 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-bold text-ink mb-3">Data yang Kami Kumpulkan</h2>
             <ul className="list-disc pl-5 space-y-1">
               <li><strong>Akun:</strong> nama, alamat email, nomor WhatsApp (untuk verifikasi)</li>
+              <li><strong>Formulir panduan gratis:</strong> nama, alamat email, nomor WhatsApp</li>
               <li><strong>Konten pengguna:</strong> CV, essay, skor tes, rencana beasiswa yang Anda masukkan secara sukarela</li>
               <li><strong>Data penggunaan:</strong> riwayat chat, analisis CV/essay, aktivitas di platform</li>
               <li><strong>Data pembayaran:</strong> status subscription; detail kartu diproses oleh gateway payment (Xendit/Stripe) dan tidak disimpan oleh kami</li>
@@ -33,6 +34,7 @@ export default function PrivacyPage() {
               <li>Memproses analisis AI atas konten yang Anda kirimkan</li>
               <li>Mengelola akun dan subscription Anda</li>
               <li>Komunikasi terkait layanan (email transaksi, notifikasi penting)</li>
+              <li>Mengirim panduan yang Anda minta, serta informasi beasiswa dan layanan Awardee.id lewat email atau WhatsApp</li>
             </ul>
           </section>
 

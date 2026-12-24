@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import PanduanForm from './PanduanForm'
 
 // Lead magnet utama Awardee.id. Sumber PDF: Awardee.id/lead-magnet-2027/build_panduan_pemula.py
 const PDF = '/panduan/Panduan-Beasiswa-Luar-Negeri-2027.pdf'
@@ -32,13 +33,10 @@ export default function PanduanPage() {
             <Link href="https://awardee.id" className="font-bold">awardee.id</Link>
             <h1 className="text-4xl md:text-6xl font-extrabold leading-[1.08] tracking-tight mt-6">Kuliah ke luar negeri, dibayarin beasiswa.</h1>
             <p className="text-lg md:text-xl mt-5 max-w-xl">Panduan gratis 2027 untuk kamu yang baru pertama kali mau coba. Selesai dibaca 10 menit.</p>
-            <div className="flex flex-wrap gap-3 mt-7">
-              <a href={PDF} className="rounded-full bg-[#12385C] text-white font-bold px-7 py-4">Baca panduannya, gratis</a>
-              <Link href="/register" className="rounded-full border-2 border-[#12385C] font-bold px-7 py-4">Buat akun gratis</Link>
-            </div>
+            <PanduanForm pdf={PDF} />
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/panduan/sampul.jpg" alt="Sampul Panduan Beasiswa Luar Negeri 2027" width={300} height={450} className="w-52 md:w-full mx-auto rounded-2xl shadow-2xl" />
+          <img src="/panduan/sampul.jpg" alt="Sampul Panduan Beasiswa Luar Negeri 2027" width={300} height={450} className="hidden md:block w-full mx-auto rounded-2xl shadow-2xl" />
         </div>
       </section>
 
@@ -60,7 +58,7 @@ export default function PanduanPage() {
         <div className="max-w-3xl mx-auto px-5 py-14 text-center">
           <h2 className="text-3xl font-extrabold tracking-tight">Kumpulkan empat cap paspormu</h2>
           <p className="text-lg mt-4">Tiga cap ada di panduan. Cap keempat, “Calon Awardee”, kamu dapat di Member Area AWARDEE APP begitu akun gratismu jadi.</p>
-          <a href={PDF} className="inline-block rounded-full bg-gold text-[#12385C] font-bold px-8 py-4 mt-7">Mulai dari cap pertama</a>
+          <a href="#ambil" className="inline-block rounded-full bg-gold text-[#12385C] font-bold px-8 py-4 mt-7">Kirim panduannya ke emailku</a>
           <p className="mt-8 text-white/80">Salam Beasiswa, dari Den Dhana</p>
         </div>
       </section>

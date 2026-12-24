@@ -56,6 +56,38 @@ export async function sendLeadMagnetEmail(to: string, name: string, leadMagnet: 
   }
 }
 
+// Formulir /panduan. Mengembalikan false kalau gagal, supaya halaman bisa memberi tautan langsung.
+export async function sendPanduanEmail(to: string, name: string): Promise<boolean> {
+  const resend = getResend()
+  if (!resend) return false
+  const pdf = 'https://member.awardee.id/panduan/Panduan-Beasiswa-Luar-Negeri-2027.pdf'
+  const nama = name.replace(/[&<>"]/g, '')
+  try {
+    const { error } = await resend.emails.send({
+      from: 'Den Dhana, Awardee.id <hello@mail.awardee.id>',
+      to,
+      subject: `${nama}, ini Panduan Beasiswa Luar Negeri 2027 kamu`,
+      html: `
+        <div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#12385C;font-size:16px;line-height:1.6;">
+          <p>Hai ${nama},</p>
+          <p>Ini panduan yang kamu minta. Bacanya cuma 10 menit, ada kuis dan langkah kecil yang bisa kamu kerjakan hari ini.</p>
+          <p style="margin:24px 0;"><a href="${pdf}" style="display:inline-block;background:#12385C;color:#ffffff;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:700;">Buka panduanku</a></p>
+          <p>File PDF-nya juga aku lampirkan, supaya bisa kamu simpan.</p>
+          <p>Kumpulkan tiga cap paspormu di dalam panduan. Cap keempat menunggumu di halaman terakhir.</p>
+          <p>Salam Beasiswa,<br>Den Dhana</p>
+          <p style="color:#5B6B7A;font-size:12px;">Kamu menerima email ini karena mengisi formulir panduan di member.awardee.id/panduan. Tidak merasa mengisi? Abaikan saja email ini.</p>
+        </div>
+      `,
+      attachments: [{ filename: 'Panduan-Beasiswa-Luar-Negeri-2027.pdf', path: pdf }],
+    })
+    if (error) { console.error('[email] Gagal mengirim panduan', error); return false }
+    return true
+  } catch (err) {
+    console.error('[email] Gagal mengirim panduan', err)
+    return false
+  }
+}
+
 // Dipakai lib/lynk-webhook.ts — dua jenis notifikasi terkait webhook pembayaran lynk.id:
 // konfirmasi ke user yang tier-nya berhasil ter-upgrade otomatis, atau alert ke admin kalau
 // pembayaran masuk tapi tidak bisa dicocokkan ke akun manapun (butuh upgrade manual).
