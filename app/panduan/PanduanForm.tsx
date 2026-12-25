@@ -48,7 +48,7 @@ export default function PanduanForm({ pdf }: { pdf: string }) {
   }
 
   return (
-    <form onSubmit={submit} id="ambil" className="rounded-2xl bg-white p-5 md:p-6 mt-7 max-w-md space-y-3">
+    <form onSubmit={submit} className="rounded-2xl bg-white p-5 md:p-6 mt-7 max-w-md space-y-3">
       <p className="font-bold text-lg">Isi ini, panduannya langsung kami kirim ke emailmu.</p>
       <label className="block"><span className="text-sm font-semibold">Nama</span>
         <input name="name" required minLength={2} maxLength={60} autoComplete="name" className={INPUT} /></label>

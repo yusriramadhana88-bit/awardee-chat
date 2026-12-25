@@ -65,7 +65,7 @@ export default function PanduanPage() {
             <Link href="https://awardee.id" className="font-bold">awardee.id</Link>
             <h1 className="text-4xl md:text-6xl font-extrabold leading-[1.08] tracking-tight mt-6">Kuliah ke luar negeri, dibayarin beasiswa.</h1>
             <p className="text-lg md:text-xl mt-5 max-w-xl">Panduan gratis 2027 untuk kamu yang baru pertama kali mau coba. Selesai dibaca 10 menit.</p>
-            <PanduanForm pdf={PDF} />
+            <div id="ambil" className="scroll-mt-4"><PanduanForm pdf={PDF} /></div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/panduan/sampul.jpg" alt="Sampul Panduan Beasiswa Luar Negeri 2027" width={300} height={450} className="hidden md:block w-full mx-auto rounded-2xl shadow-2xl" />
@@ -97,6 +97,7 @@ export default function PanduanPage() {
             </div>
           ))}
         </div>
+        <a href="#ambil" className="inline-block w-full sm:w-auto text-center rounded-full bg-[#12385C] text-white font-bold px-8 py-4 mt-10">Aku mau panduannya, gratis</a>
       </section>
 
       <section className="bg-[#EFF4FB]">
@@ -118,7 +119,7 @@ export default function PanduanPage() {
 
       <section className="max-w-5xl mx-auto px-5 py-14 grid md:grid-cols-[300px_1fr] gap-8 md:gap-12 items-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/panduan/den-dhana.jpg" alt="Den Dhana, founder Awardee.id" width={720} height={900} loading="lazy" className="w-full max-w-sm rounded-2xl" />
+        <img src="/panduan/den-dhana.jpg" alt="Den Dhana, founder Awardee.id" width={640} height={640} loading="lazy" className="w-56 md:w-full aspect-square rounded-full mx-auto" />
         <div>
           <h2 className="text-3xl font-extrabold tracking-tight">Siapa yang memandu kamu?</h2>
           <p className="text-lg mt-4"><b>Den Dhana</b>, founder dan pemilik Awardee.id. Tiga jenjang kuliahnya ia jalani dengan beasiswa.</p>
