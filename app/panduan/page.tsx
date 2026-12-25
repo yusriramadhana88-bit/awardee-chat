@@ -24,7 +24,7 @@ const ISI = [
 ]
 
 const MASALAH = [
-  { masalah: '“Infonya banyak banget, aku malah bingung mulai dari mana.”', solusi: 'Kamu dapat tiga langkah kecil yang bisa dikerjakan hari ini.' },
+  { masalah: '“Infonya banyak banget, aku malah bingung mulai dari mana.”', solusi: 'Ada peta 4 minggu pertama. Kamu cukup mengerjakan satu langkah tiap minggu.' },
   { masalah: '“Beasiswanya banyak. Yang cocok buat aku yang mana?”', solusi: 'Peta 8 beasiswa membantumu memilih 1 atau 2 yang paling pas.' },
   { masalah: '“IPK dan bahasa Inggrisku biasa saja. Memangnya bisa?”', solusi: 'Kamu bisa cek syarat sebenarnya, termasuk beasiswa yang tidak mewajibkan IELTS.' },
 ]

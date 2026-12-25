@@ -19,7 +19,7 @@ export const LEAD_MAGNETS: LeadMagnet[] = [
   {
     id: 'panduan_beasiswa_2027',
     title: 'Panduan Beasiswa Luar Negeri 2027',
-    description: 'Selamat, cap keempatmu “Calon Awardee” sudah ada di dashboard. Belum baca panduannya? Mulai dari sini: 10 menit, ada kuis dan tiga langkah kecil yang bisa kamu kerjakan hari ini.',
+    description: 'Selamat, cap keempatmu “Calon Awardee” sudah ada di dashboard. Belum baca panduannya? Mulai dari sini: 10 menit, ada kuis dan langkah kecil yang bisa kamu kerjakan hari ini.',
     fileUrl: 'https://member.awardee.id/panduan/Panduan-Beasiswa-Luar-Negeri-2027.pdf',
   },
 ]
