@@ -23,6 +23,19 @@ const ISI = [
   { img: 'intip-peta', alt: 'Cuplikan halaman peta beasiswa, sebagian diburamkan', judul: 'Pilih arahmu', teks: 'Peta 8 beasiswa, dengan fokus ke AAS dan LPDP 2027.' },
 ]
 
+// Nilai per bagian adalah taksiran Awardee.id, patokannya harga template (Rp49.000) dan
+// konsultasi 30 menit (Rp200.000). Panduan ini tidak pernah dijual: jangan tulis "harga normal".
+const NILAI = [
+  { judul: 'Kuis 60 detik', manfaat: 'Kamu tahu sudah sampai mana dan harus mulai dari apa.', nilai: 25000 },
+  { judul: '4 mitos beasiswa dan faktanya', manfaat: 'Kamu tidak mundur duluan karena info yang keliru.', nilai: 25000 },
+  { judul: 'Peta 8 beasiswa', manfaat: 'Kamu bisa memilih 1 atau 2 yang pas tanpa riset berhari-hari.', nilai: 49000 },
+  { judul: 'Ringkasan AAS dan LPDP 2027', manfaat: 'Kamu tahu syarat utama dan apa yang perlu disiapkan lebih awal.', nilai: 49000 },
+  { judul: '3 langkah dalam 10 menit', manfaat: 'Kamu langsung punya bahan mentah untuk esaimu.', nilai: 25000 },
+  { judul: 'Peta 4 minggu pertama', manfaat: 'Kamu tahu apa yang dikerjakan tiap minggu, satu per satu.', nilai: 25000 },
+]
+const rupiah = (n: number) => `Rp${n.toLocaleString('id-ID')}`
+const TOTAL_NILAI = NILAI.reduce((t, x) => t + x.nilai, 0)
+
 const MASALAH = [
   { masalah: '“Infonya banyak banget, aku malah bingung mulai dari mana.”', solusi: 'Ada peta 4 minggu pertama. Kamu cukup mengerjakan satu langkah tiap minggu.' },
   { masalah: '“Beasiswanya banyak. Yang cocok buat aku yang mana?”', solusi: 'Peta 8 beasiswa membantumu memilih 1 atau 2 yang paling pas.' },
@@ -51,7 +64,7 @@ const CERITA = [
 ]
 
 const BEASISWA = [
-  { jenjang: 'D3', kampus: 'Politeknik Negeri Jakarta', beasiswa: 'Kuliah dengan beasiswa' },
+  { jenjang: 'D3', kampus: 'Politeknik Negeri Jakarta (dikenal Politeknik UI)', beasiswa: 'Beasiswa Supersemar' },
   { jenjang: 'S1', kampus: 'Universitas Diponegoro', beasiswa: 'Beasiswa dari BPK' },
   { jenjang: 'S2', kampus: 'Flinders University, South Australia', beasiswa: 'Australia Awards (AAS), Master of Public Administration' },
 ]
@@ -62,7 +75,10 @@ export default function PanduanPage() {
       <section className="bg-gold">
         <div className="max-w-5xl mx-auto px-5 py-10 md:py-16 grid md:grid-cols-[1fr_300px] gap-10 items-center">
           <div>
-            <Link href="https://awardee.id" className="font-bold">awardee.id</Link>
+            <Link href="https://awardee.id" className="inline-block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/panduan/logo.png" alt="Awardee.id" width={297} height={74} className="w-40 md:w-48 h-auto" />
+            </Link>
             <h1 className="text-4xl md:text-6xl font-extrabold leading-[1.08] tracking-tight mt-6">Kuliah ke luar negeri, dibayarin beasiswa.</h1>
             <p className="text-lg md:text-xl mt-5 max-w-xl">Panduan gratis 2027 untuk kamu yang baru pertama kali mau coba. Selesai dibaca 10 menit.</p>
             <div id="ambil" className="scroll-mt-4"><PanduanForm pdf={PDF} /></div>
@@ -97,6 +113,26 @@ export default function PanduanPage() {
             </div>
           ))}
         </div>
+        <h2 className="text-3xl font-extrabold tracking-tight mt-14">Semua ini kamu dapat, gratis</h2>
+        <div className="mt-6 max-w-3xl rounded-2xl border border-hairline overflow-hidden">
+          <ul className="divide-y divide-hairline px-5 md:px-7">
+            {NILAI.map((x) => (
+              <li key={x.judul} className="py-4 flex gap-5 justify-between items-start">
+                <div>
+                  <h3 className="font-bold text-lg leading-snug">{x.judul}</h3>
+                  <p className="text-[#33475A] mt-1">{x.manfaat}</p>
+                </div>
+                <p className="shrink-0 text-right text-sm text-[#33475A]">Senilai<b className="block text-lg text-[#12385C]">{rupiah(x.nilai)}</b></p>
+              </li>
+            ))}
+          </ul>
+          <div className="bg-gold px-5 md:px-7 py-6">
+            <p className="flex justify-between gap-5 text-lg"><span>Total nilainya</span><b>{rupiah(TOTAL_NILAI)}</b></p>
+            <p className="flex justify-between gap-5 items-baseline mt-1"><b className="text-lg">Untuk kamu</b><b className="text-4xl font-extrabold tracking-tight">GRATIS</b></p>
+          </div>
+        </div>
+        <p className="text-lg mt-6 max-w-2xl">Kenapa gratis? Ini cara Den Dhana berbagi ilmu dari 6 tahun lebih membimbing pejuang beasiswa, supaya makin banyak orang berani mulai.</p>
+        <p className="text-sm text-[#33475A] mt-3 max-w-2xl">Nilai di atas adalah taksiran kami, dengan patokan harga template dan konsultasi di Awardee.id. Panduannya sendiri tidak dijual.</p>
         <a href="#ambil" className="inline-block w-full sm:w-auto text-center rounded-full bg-[#12385C] text-white font-bold px-8 py-4 mt-10">Aku mau panduannya, gratis</a>
       </section>
 
@@ -122,7 +158,7 @@ export default function PanduanPage() {
         <img src="/panduan/den-dhana.jpg" alt="Den Dhana, founder Awardee.id" width={640} height={640} loading="lazy" className="w-56 md:w-full aspect-square rounded-full mx-auto" />
         <div>
           <h2 className="text-3xl font-extrabold tracking-tight">Siapa yang memandu kamu?</h2>
-          <p className="text-lg mt-4"><b>Den Dhana</b>, founder dan pemilik Awardee.id. Tiga jenjang kuliahnya ia jalani dengan beasiswa.</p>
+          <p className="text-lg mt-4"><b>Den Dhana</b>, founder dan pemilik Awardee.id yang saat ini juga sebagai auditor untuk United Nations Headquarters di New York. Tiga jenjang kuliahnya ia jalani dengan beasiswa.</p>
           <ul className="list-disc pl-5 mt-5 space-y-2 text-[#33475A]">
             <li>Lebih dari 6 tahun membimbing pejuang beasiswa luar negeri.</li>
             <li>Sudah mendampingi banyak mentee sampai lulus, lewat private mentoring maupun kelas grup.</li>
@@ -171,8 +207,9 @@ export default function PanduanPage() {
 
       <section className="bg-[#12385C] text-white">
         <div className="max-w-3xl mx-auto px-5 py-14 text-center">
-          <h2 className="text-3xl font-extrabold tracking-tight">Kumpulkan empat cap paspormu</h2>
-          <p className="text-lg mt-4">Tiga cap ada di panduan. Cap keempat, “Calon Awardee”, kamu dapat di Member Area AWARDEE APP begitu akun gratismu jadi.</p>
+          <h2 className="text-3xl font-extrabold tracking-tight">Kamu tidak harus siap hari ini. Cukup mulai.</h2>
+          <p className="text-lg mt-4">Bingung mulai dari mana, belum tahu beasiswa yang cocok, atau merasa belum cukup hebat? Semuanya bisa kamu urai satu per satu.</p>
+          <p className="text-lg mt-4">Langkah kecilnya: punya panduan ini dulu. Sepuluh menit membaca, lalu kamu tahu posisimu, pilihan beasiswamu, dan apa yang dikerjakan minggu ini.</p>
           <a href="#ambil" className="inline-block rounded-full bg-gold text-[#12385C] font-bold px-8 py-4 mt-7">Kirim panduannya ke emailku</a>
           <p className="mt-8 text-white/80">Salam Beasiswa, dari Den Dhana</p>
         </div>
