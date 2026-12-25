@@ -19,9 +19,8 @@ export const metadata: Metadata = {
 }
 
 const ISI = [
-  { img: 'kuis', alt: 'Halaman kuis 60 detik', judul: 'Tahu posisimu', teks: 'Kuis 60 detik untuk melihat kamu sudah sampai mana.' },
-  { img: 'peta', alt: 'Halaman peta beasiswa', judul: 'Pilih arahmu', teks: 'Peta 8 beasiswa, dengan fokus ke AAS dan LPDP 2027.' },
-  { img: 'ai', alt: 'Halaman perkenalan AI DenDhana', judul: 'Punya teman gali diri', teks: 'Kenalan dengan AI DenDhana yang memakai Metode Gali Diri.' },
+  { img: 'intip-kuis', alt: 'Cuplikan halaman kuis 60 detik, sebagian diburamkan', judul: 'Tahu posisimu', teks: 'Kuis 60 detik untuk melihat kamu sudah sampai mana.' },
+  { img: 'intip-peta', alt: 'Cuplikan halaman peta beasiswa, sebagian diburamkan', judul: 'Pilih arahmu', teks: 'Peta 8 beasiswa, dengan fokus ke AAS dan LPDP 2027.' },
 ]
 
 export default function PanduanPage() {
@@ -42,7 +41,7 @@ export default function PanduanPage() {
 
       <section className="max-w-5xl mx-auto px-5 py-14">
         <h2 className="text-3xl font-extrabold tracking-tight">Isinya ringan, hasilnya langsung terasa</h2>
-        <div className="grid md:grid-cols-3 gap-8 mt-8">
+        <div className="grid md:grid-cols-2 gap-8 mt-8 max-w-3xl">
           {ISI.map((x) => (
             <div key={x.img}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
