@@ -38,6 +38,18 @@ const TESTIMONI = [
   { nama: 'Mentee Awardee.id', lulus: 'Lulus LPDP, University of Queensland', kutipan: 'Terima kasih ya atas ilmunya yg bermanfaat pas sy kursus sm Mas Dhana tahun lalu. Sy berhasil goal di seleksi LPDP pake jurus dan saran dari Mas Dhana tahun lalu.' },
 ]
 
+// Cerita mentee yang videonya sudah tayang publik di IG/YouTube awardee.id.
+const CERITA = [
+  { judul: '3 kali gagal LPDP, akhirnya lulus ke Melbourne', teks: 'Awalnya istrinya datang ke webinar Kak Den Dhana untuk mendaftarkan sang suami ke private mentoring. Setelah didampingi, suaminya lulus LPDP.', url: 'https://www.instagram.com/reel/DLKsAmRzdlW/', label: 'Tonton di Instagram' },
+  { judul: 'Sekali coba, langsung lulus S3 lewat AAS', teks: 'Motivasinya menyusul suami yang lebih dulu kuliah S3 di Brisbane. Ia diterima pada percobaan pertama.', url: 'https://www.youtube.com/watch?v=m0EcnA8ZSl8', label: 'Tonton di YouTube' },
+]
+
+const BEASISWA = [
+  { jenjang: 'D3', kampus: 'Politeknik Negeri Jakarta', beasiswa: 'Kuliah dengan beasiswa' },
+  { jenjang: 'S1', kampus: 'Universitas Diponegoro', beasiswa: 'Beasiswa dari BPK' },
+  { jenjang: 'S2', kampus: 'Flinders University, South Australia', beasiswa: 'Australia Awards (AAS), Master of Public Administration' },
+]
+
 export default function PanduanPage() {
   return (
     <main className="min-h-screen bg-white text-[#12385C]">
@@ -85,7 +97,31 @@ export default function PanduanPage() {
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-5 py-14">
+      <section className="max-w-5xl mx-auto px-5 py-14 grid md:grid-cols-2 gap-10">
+        <div>
+          <h2 className="text-3xl font-extrabold tracking-tight">Siapa yang memandu kamu?</h2>
+          <p className="text-lg mt-4"><b>Den Dhana</b>, founder dan pemilik Awardee.id. Tiga jenjang kuliahnya ia jalani dengan beasiswa.</p>
+          <ul className="list-disc pl-5 mt-5 space-y-2 text-[#33475A]">
+            <li>Lebih dari 6 tahun membimbing pejuang beasiswa luar negeri.</li>
+            <li>Sudah mendampingi banyak mentee sampai lulus, lewat private mentoring maupun kelas grup.</li>
+            <li>Sering diundang mengisi webinar beasiswa.</li>
+            <li>Berbagi tips beasiswa di Instagram <a href="https://www.instagram.com/awardee.id/" target="_blank" rel="noopener noreferrer" className="underline font-semibold">@awardee.id</a> dan YouTube <a href="https://www.youtube.com/@awardeeid" target="_blank" rel="noopener noreferrer" className="underline font-semibold">@awardeeid</a>.</li>
+          </ul>
+        </div>
+        <ol className="space-y-4">
+          {BEASISWA.map((x) => (
+            <li key={x.jenjang} className="flex gap-4 items-center rounded-2xl border border-hairline p-5">
+              <span className="shrink-0 w-14 h-14 rounded-full bg-gold font-extrabold text-xl flex items-center justify-center">{x.jenjang}</span>
+              <div>
+                <h3 className="font-bold text-lg leading-snug">{x.kampus}</h3>
+                <p className="text-[#33475A]">{x.beasiswa}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-5 pb-14">
         <h2 className="text-3xl font-extrabold tracking-tight">Kata mentee yang sudah lulus</h2>
         <p className="text-lg text-[#33475A] mt-3 max-w-2xl">Mereka lulus setelah ikut bimbingan Awardee.id. Panduan ini bisa jadi langkah pertamamu.</p>
         <div className="grid md:grid-cols-3 gap-6 mt-8">
@@ -99,6 +135,16 @@ export default function PanduanPage() {
             </figure>
           ))}
         </div>
+        <div className="grid md:grid-cols-2 gap-6 mt-6">
+          {CERITA.map((x) => (
+            <div key={x.url} className="rounded-2xl bg-[#EFF4FB] p-6">
+              <h3 className="font-bold text-lg leading-snug">{x.judul}</h3>
+              <p className="text-[#33475A] mt-2">{x.teks}</p>
+              <a href={x.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 font-bold underline">{x.label}</a>
+            </div>
+          ))}
+        </div>
+        <p className="text-lg font-semibold mt-8">Ini baru sebagian. Masih banyak mentee lain yang lulus beasiswa dari berbagai sponsor seperti AAS, LPDP, Chevening, dan Fulbright.</p>
       </section>
 
       <section className="bg-[#12385C] text-white">
