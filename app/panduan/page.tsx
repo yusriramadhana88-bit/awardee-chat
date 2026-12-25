@@ -23,6 +23,12 @@ const ISI = [
   { img: 'intip-peta', alt: 'Cuplikan halaman peta beasiswa, sebagian diburamkan', judul: 'Pilih arahmu', teks: 'Peta 8 beasiswa, dengan fokus ke AAS dan LPDP 2027.' },
 ]
 
+const MASALAH = [
+  { masalah: '“Infonya banyak banget, aku malah bingung mulai dari mana.”', solusi: 'Kamu dapat tiga langkah kecil yang bisa dikerjakan hari ini.' },
+  { masalah: '“Beasiswanya banyak. Yang cocok buat aku yang mana?”', solusi: 'Peta 8 beasiswa membantumu memilih 1 atau 2 yang paling pas.' },
+  { masalah: '“IPK dan bahasa Inggrisku biasa saja. Memangnya bisa?”', solusi: 'Kamu bisa cek syarat sebenarnya, termasuk beasiswa yang tidak mewajibkan IELTS.' },
+]
+
 const COCOK = [
   { judul: 'Baru pertama kali mau coba', teks: 'Kamu tertarik beasiswa luar negeri, tapi bingung harus mulai dari mana.' },
   { judul: 'Mahasiswa akhir atau lulusan S1', teks: 'Kamu ingin lanjut S2 atau S3 dan mau tahu beasiswa mana yang pas.' },
@@ -64,6 +70,19 @@ export default function PanduanPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/panduan/sampul.jpg" alt="Sampul Panduan Beasiswa Luar Negeri 2027" width={300} height={450} className="hidden md:block w-full mx-auto rounded-2xl shadow-2xl" />
         </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-5 pt-14">
+        <h2 className="text-3xl font-extrabold tracking-tight">Pengen kuliah ke luar negeri, tapi masih begini?</h2>
+        <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
+          {MASALAH.map((x) => (
+            <li key={x.masalah} className="py-5 grid md:grid-cols-2 gap-x-10 gap-y-2">
+              <p className="font-bold text-lg leading-snug">{x.masalah}</p>
+              <p className="text-[#33475A]"><b className="text-[#12385C]">Di panduan:</b> {x.solusi}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="text-lg mt-6 max-w-2xl">Wajar kalau bingung. Banyak orang berhenti sebelum mulai karena belum punya arah. Panduan ini dibuat untuk memberi arah itu.</p>
       </section>
 
       <section className="max-w-5xl mx-auto px-5 py-14">
