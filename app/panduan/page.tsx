@@ -23,6 +23,21 @@ const ISI = [
   { img: 'intip-peta', alt: 'Cuplikan halaman peta beasiswa, sebagian diburamkan', judul: 'Pilih arahmu', teks: 'Peta 8 beasiswa, dengan fokus ke AAS dan LPDP 2027.' },
 ]
 
+const COCOK = [
+  { judul: 'Baru pertama kali mau coba', teks: 'Kamu tertarik beasiswa luar negeri, tapi bingung harus mulai dari mana.' },
+  { judul: 'Mahasiswa akhir atau lulusan S1', teks: 'Kamu ingin lanjut S2 atau S3 dan mau tahu beasiswa mana yang pas.' },
+  { judul: 'Sudah bekerja dan waktunya terbatas', teks: 'Kamu butuh langkah kecil yang bisa dikerjakan di sela kesibukan.' },
+  { judul: 'Masih ragu dengan diri sendiri', teks: 'Kamu merasa belum cukup hebat, atau belum punya skor IELTS.' },
+]
+
+// Kutipan asli dari chat mentee, hanya yang sudah lulus. Jangan diubah kata-katanya.
+// Mentee Queensland tanpa nama karena di sumbernya identitasnya disamarkan.
+const TESTIMONI = [
+  { nama: 'Azza Firdaus', lulus: 'Lulus LPDP Tahap 2 2023', kutipan: 'Setelah sebelumnya nyoba LPDP 3 kali gagal di interview, akhirnya ikut program Awardee.id dan alhamdulillah lolos di LPDP tahap 2 2023. Terbantu sekali oleh tim Awardee.id dalam persiapan interviewku.' },
+  { nama: 'Ives', lulus: 'Lulus Australia Awards (AAS)', kutipan: 'Alhamdulillah lolos AAS! Makasih banget kak untuk sesi latihan dan udah kasih poin-poin pentingnya, ngebantu banget buat persiapan wawancaranya.' },
+  { nama: 'Mentee Awardee.id', lulus: 'Lulus LPDP, University of Queensland', kutipan: 'Terima kasih ya atas ilmunya yg bermanfaat pas sy kursus sm Mas Dhana tahun lalu. Sy berhasil goal di seleksi LPDP pake jurus dan saran dari Mas Dhana tahun lalu.' },
+]
+
 export default function PanduanPage() {
   return (
     <main className="min-h-screen bg-white text-[#12385C]">
@@ -49,6 +64,39 @@ export default function PanduanPage() {
               <h3 className="font-bold text-xl mt-4">{x.judul}</h3>
               <p className="text-[#33475A] mt-1">{x.teks}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-[#EFF4FB]">
+        <div className="max-w-5xl mx-auto px-5 py-14">
+          <h2 className="text-3xl font-extrabold tracking-tight">Panduan ini cocok untuk kamu yang...</h2>
+          <ul className="grid md:grid-cols-2 gap-x-10 gap-y-6 mt-8">
+            {COCOK.map((x) => (
+              <li key={x.judul} className="flex gap-4">
+                <span aria-hidden="true" className="shrink-0 w-8 h-8 rounded-full bg-gold font-bold flex items-center justify-center">✓</span>
+                <div>
+                  <h3 className="font-bold text-lg leading-snug">{x.judul}</h3>
+                  <p className="text-[#33475A] mt-1">{x.teks}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="max-w-5xl mx-auto px-5 py-14">
+        <h2 className="text-3xl font-extrabold tracking-tight">Kata mentee yang sudah lulus</h2>
+        <p className="text-lg text-[#33475A] mt-3 max-w-2xl">Mereka lulus setelah ikut bimbingan Awardee.id. Panduan ini bisa jadi langkah pertamamu.</p>
+        <div className="grid md:grid-cols-3 gap-6 mt-8">
+          {TESTIMONI.map((x) => (
+            <figure key={x.lulus} className="rounded-2xl border border-hairline p-6 flex flex-col">
+              <blockquote className="text-[#33475A] leading-relaxed">“{x.kutipan}”</blockquote>
+              <figcaption className="mt-auto pt-5">
+                <b className="block">{x.nama}</b>
+                <span className="text-sm">{x.lulus}</span>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>
