@@ -116,7 +116,9 @@ export default function PanduanPage() {
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-5 py-14 grid md:grid-cols-2 gap-10">
+      <section className="max-w-5xl mx-auto px-5 py-14 grid md:grid-cols-[300px_1fr] gap-8 md:gap-12 items-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/panduan/den-dhana.jpg" alt="Den Dhana, founder Awardee.id" width={720} height={900} loading="lazy" className="w-full max-w-sm rounded-2xl" />
         <div>
           <h2 className="text-3xl font-extrabold tracking-tight">Siapa yang memandu kamu?</h2>
           <p className="text-lg mt-4"><b>Den Dhana</b>, founder dan pemilik Awardee.id. Tiga jenjang kuliahnya ia jalani dengan beasiswa.</p>
@@ -127,7 +129,7 @@ export default function PanduanPage() {
             <li>Berbagi tips beasiswa di Instagram <a href="https://www.instagram.com/awardee.id/" target="_blank" rel="noopener noreferrer" className="underline font-semibold">@awardee.id</a> dan YouTube <a href="https://www.youtube.com/@awardeeid" target="_blank" rel="noopener noreferrer" className="underline font-semibold">@awardeeid</a>.</li>
           </ul>
         </div>
-        <ol className="space-y-4">
+        <ol className="md:col-span-2 grid md:grid-cols-3 gap-4">
           {BEASISWA.map((x) => (
             <li key={x.jenjang} className="flex gap-4 items-center rounded-2xl border border-hairline p-5">
               <span className="shrink-0 w-14 h-14 rounded-full bg-gold font-extrabold text-xl flex items-center justify-center">{x.jenjang}</span>
